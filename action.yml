@@ -126,7 +126,7 @@ inputs:
     default: custom
 runs:
   using: docker
-  image: docker://ghcr.io/juliaregistries/tagbot:1.26.1@sha256:3ef4b39d98c155f521c57aa89cd8a80372ff859bfdc00c9dbfe6640c096beae3
+  image: docker://ghcr.io/juliaregistries/tagbot:1.26.2@sha256:b8aa4ca7ce7cef371dcc3fd018ca581cc846d3d3c3034be1276971388e2040db
 branding:
   icon: tag
   color: red
