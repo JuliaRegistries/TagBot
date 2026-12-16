@@ -36,6 +36,7 @@ jobs:
           git config --global user.email "$GPG_EMAIL"
         env:
           GPG_SIGNING_KEY: ${{ secrets.GPG_SIGNING_KEY }}
+      - uses: ./.github/actions/docker-mirror
       - run: make publish
         env:
           BUMP: ${{ inputs.bump }}

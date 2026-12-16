@@ -1,0 +1,16 @@
+name: Use a mirror of Docker Hub
+description: Pull images from Google's mirror, or from Docker Hub if that fails
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        config=/etc/docker/daemon.json
+        [ -s $config ] || echo '{}' | sudo tee $config > /dev/null
+        jq '."registry-mirrors" = ["https://mirror.gcr.io"]' $config > "$RUNNER_TEMP/daemon.json"
+        sudo cp "$RUNNER_TEMP/daemon.json" $config
+        sudo systemctl restart docker
+        # The default configuration of builders that docker/setup-buildx-action creates.
+        mkdir -p ~/.docker/buildx
+        printf '[registry."docker.io"]\n  mirrors = ["mirror.gcr.io"]\n' \
+          > ~/.docker/buildx/buildkitd.default.toml
