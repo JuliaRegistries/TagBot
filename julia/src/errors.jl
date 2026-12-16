@@ -35,7 +35,7 @@ function describe(@nospecialize(e::Any))::String
         prefix = isempty(e.message) ? "" : e.message * ": "
         return string(prefix, e.status, " ", e.body)
     end
-    if e isa Union{ErrorException,ArgumentError}
+    if e isa Union{ErrorException,ArgumentError,OverflowError}
         message = e.msg
         return message isa String ? message : "unknown error"
     end
@@ -47,27 +47,30 @@ function describe(@nospecialize(e::Any))::String
     e isa SystemError && return string(e.prefix, ": ", Libc.strerror(e.errnum))
     e isa Base.IOError && return e.msg
     e isa TypeError && return string("unexpected type in ", e.func)
+    e isa InexactError && return string("inexact conversion in ", e.func)
     return string(nameof(typeof(e)))
 end
 
 struct Symbols
     addresses::Vector{UInt}
+    sizes::Vector{UInt}
     names::Vector{String}
 end
 
 """
-Read the addresses and names of this program's functions. Compiled programs have no debug
+Read the addresses, sizes and names of this program's functions. Compiled programs have no debug
 information, so the build lists them in a file next to the program.
 """
 function read_symbols()
-    symbols = Symbols(UInt[], String[])
+    symbols = Symbols(UInt[], UInt[], String[])
     path = joinpath(Sys.BINDIR, "tagbot.sym")
     isfile(path) || return symbols
     for line in eachsplit(read(path, String), '\n')
-        m = match(r"^([0-9a-f]+) [tT] julia_(.+)_\d+$", line)
+        m = match(r"^([0-9a-f]+) ([0-9a-f]+) [tT] julia_(.+)_\d+$", line)
         m === nothing && continue
         push!(symbols.addresses, parse(UInt, something(m[1]); base=16))
-        push!(symbols.names, String(something(m[2])))
+        push!(symbols.sizes, parse(UInt, something(m[2]); base=16))
+        push!(symbols.names, String(something(m[3])))
     end
     return symbols
 end
@@ -85,8 +88,10 @@ function failed_functions()
         file, base, _, _ = found[]
         file == C_NULL && continue
         basename(unsafe_string(Ptr{UInt8}(file))) == "tagbot" || continue
-        i = searchsortedlast(symbols.addresses, UInt(address) - UInt(base))
-        i == 0 && continue
+        # These are the addresses that calls return to, which can be after the function's end.
+        offset = UInt(address) - UInt(base) - 1
+        i = searchsortedlast(symbols.addresses, offset)
+        (i == 0 || offset - symbols.addresses[i] >= symbols.sizes[i]) && continue
         name = symbols.names[i]
         name == "main" && break
         (isempty(names) || names[end] != name) && push!(names, name)
