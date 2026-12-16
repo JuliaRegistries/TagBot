@@ -1,0 +1,36 @@
+{
+  "exit": 1,
+  "log": [
+    "request-0 - POST /report: 200"
+  ],
+  "reads": 0,
+  "reports": [],
+  "repos": {},
+  "tokens": {},
+  "writes": [
+    {
+      "body": {
+        "image": "img",
+        "repo": "Owner/Foo.jl",
+        "run": "https://github.com/Owner/Foo.jl/actions/runs/123",
+        "stacktrace": "Traceback:\n  in foo\nError: é",
+        "version": "1.2.3"
+      },
+      "method": "POST",
+      "path": "/2015-03-31/functions/Reports/invocations",
+      "status": 202
+    },
+    {
+      "body": {
+        "body": "{\"status\": \"Submitted error report\"}",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "statusCode": 200
+      },
+      "method": "POST",
+      "path": "/2018-06-01/runtime/invocation/request-0/response",
+      "status": 202
+    }
+  ]
+}

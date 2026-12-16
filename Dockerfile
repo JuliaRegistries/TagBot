@@ -17,7 +17,12 @@ RUN julia --project=/juliac -e 'using JuliaC; JuliaC.main(ARGS)' -- \
 RUN nm --defined-only /opt/tagbot/bin/tagbot | grep ' [tT] julia_' | sort \
     > /opt/tagbot/bin/tagbot.sym
 
-FROM debian:trixie-slim
+# The files for AWS Lambda.
+FROM scratch AS lambda
+COPY --from=builder /opt/tagbot /
+COPY julia/bootstrap /
+
+FROM debian:trixie-slim AS action
 LABEL org.opencontainers.image.source="https://github.com/JuliaRegistries/TagBot"
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates git gnupg openssh-client \
@@ -27,3 +32,17 @@ COPY --from=builder /opt/tagbot /opt/tagbot
 COPY julia/python.sh /usr/local/bin/python
 RUN ln -s python /usr/local/bin/tagbot
 CMD ["tagbot"]
+
+# The image with what its tests need.
+FROM action AS test
+RUN apt-get update && apt-get install -y --no-install-recommends openssl
+COPY --from=builder /usr/local/julia /usr/local/julia
+RUN ln -s /usr/local/julia/bin/julia /usr/local/bin/julia
+COPY test/conformance/Project.toml test/conformance/Manifest.toml /repo/test/conformance/
+RUN julia --project=/repo/test/conformance -e 'using Pkg; Pkg.instantiate()'
+COPY action.yml /repo/
+COPY test/conformance /repo/test/conformance
+CMD ["julia", "--project=/repo/test/conformance", "/repo/test/conformance/runtests.jl"]
+
+# Without another target, the image of the action is built.
+FROM action
