@@ -1,0 +1,62 @@
+{
+  "exit": 0,
+  "log": [
+    "Found 2 total versions in registry",
+    "Version check complete: 1 new versions found (checked 2 total versions in N.NNs)",
+    "Version v0.2.0 has the most recent commit, will be marked as latest",
+    "Processing version v0.2.0 (fbb336e5a71ebdf4cd8180d4f6bcca0e390b5c71)",
+    "Generating changelog for version Foo-v0.2.0 (fbb336e5a71ebdf4cd8180d4f6bcca0e390b5c71)",
+    "Creating GitHub release Foo-v0.2.0 at fbb336e5a71ebdf4cd8180d4f6bcca0e390b5c71",
+    "Not marking Foo-v0.2.0 as latest: the root is a package",
+    "GitHub release Foo-v0.2.0 created successfully",
+    "Successfully released v0.2.0",
+    "Successfully released versions: v0.2.0"
+  ],
+  "repos": {
+    "Owner/Foo.jl": {
+      "refs/heads/main": "223e7a88a92bffc6a741a7f3dd5f5a46f7a7358d",
+      "refs/tags/Foo-v0.1.0": {
+        "commit": "15f439fdfaac961ed7e039126cc0342deaf0a1c1",
+        "tagger": "Author <author@example.com> 1704067200 +0000",
+        "message": "Foo-v0.1.0\n",
+        "signed": false
+      },
+      "refs/tags/Foo-v0.2.0": {
+        "commit": "fbb336e5a71ebdf4cd8180d4f6bcca0e390b5c71",
+        "tagger": "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> 1717200000 +0000",
+        "message": "[Diff since Foo-v0.1.0](https://github.test/Owner/Foo.jl/compare/Foo-v0.1.0...Foo-v0.2.0)\n\nNotes\n\n**Merged pull requests:**\n- Touches (#1) (@alice)\n",
+        "signed": false
+      }
+    },
+    "JuliaRegistries/General": {
+      "refs/heads/main": "a6b518aac7777fc6cfcab861ad8301a4827ff701"
+    }
+  },
+  "writes": [
+    {
+      "method": "POST",
+      "path": "/repos/Owner/Foo.jl/releases",
+      "body": {
+        "tag_name": "Foo-v0.2.0",
+        "draft": false,
+        "prerelease": false,
+        "generate_release_notes": false,
+        "name": "Foo-v0.2.0",
+        "body": "## Foo Foo-v0.2.0\n\n[Diff since Foo-v0.1.0](https://github.test/Owner/Foo.jl/compare/Foo-v0.1.0...Foo-v0.2.0)\n\nNotes\n\n**Merged pull requests:**\n- Touches (#1) (@alice)",
+        "target_commitish": "fbb336e5a71ebdf4cd8180d4f6bcca0e390b5c71",
+        "make_latest": "false"
+      },
+      "status": 201
+    }
+  ],
+  "reports": [],
+  "tokens": {
+    "JuliaRegistries/General": [
+      "gh-token"
+    ],
+    "Owner/Foo.jl": [
+      "gh-token"
+    ]
+  },
+  "reads": 23
+}

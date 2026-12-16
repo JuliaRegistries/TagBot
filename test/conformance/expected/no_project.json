@@ -1,0 +1,32 @@
+{
+  "exit": 0,
+  "log": [
+    "This package is not registered, skipping",
+    "If this repository is not going to be registered, then remove TagBot"
+  ],
+  "repos": {
+    "Owner/Foo.jl": {
+      "refs/heads/main": "056457d9cdfb92e82a7621f6eb7bc7fec55a4197",
+      "refs/tags/v0.1.0": {
+        "commit": "f5957b635597e53c55c1a87296fb408765e8ad27",
+        "tagger": "Author <author@example.com> 1704110400 +0000",
+        "message": "v0.1.0\n",
+        "signed": false
+      }
+    },
+    "JuliaRegistries/General": {
+      "refs/heads/main": "1fca350c6ff06d58a61bac7177a60bd68d60f789"
+    }
+  },
+  "writes": [],
+  "reports": [],
+  "tokens": {
+    "JuliaRegistries/General": [
+      "gh-token"
+    ],
+    "Owner/Foo.jl": [
+      "gh-token"
+    ]
+  },
+  "reads": 3
+}

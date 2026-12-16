@@ -1,0 +1,62 @@
+{
+  "exit": 0,
+  "log": [
+    "Found 1 total versions in registry",
+    "Version check complete: 1 new versions found (checked 1 total versions in N.NNs)",
+    "Version v1.0.0 has the most recent commit, will be marked as latest",
+    "Processing version v1.0.0 (a7ad8395775d2acd6d629c0ac927176e15b9035b)",
+    "Generating changelog for version v1.0.0 (a7ad8395775d2acd6d629c0ac927176e15b9035b)",
+    "::warning ::No registry pull request was found for this version",
+    "Creating GitHub release v1.0.0 at a7ad8395775d2acd6d629c0ac927176e15b9035b",
+    "GitHub release v1.0.0 created successfully",
+    "Successfully released v1.0.0",
+    "Successfully released versions: v1.0.0"
+  ],
+  "repos": {
+    "Owner/Foo.jl": {
+      "refs/heads/main": "a7ad8395775d2acd6d629c0ac927176e15b9035b",
+      "refs/tags/v0.1.0": {
+        "commit": "f5957b635597e53c55c1a87296fb408765e8ad27",
+        "tagger": "Author <author@example.com> 1704110400 +0000",
+        "message": "v0.1.0\n",
+        "signed": false
+      },
+      "refs/tags/v1.0.0": {
+        "commit": "a7ad8395775d2acd6d629c0ac927176e15b9035b",
+        "tagger": "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> 1717200000 +0000",
+        "message": "[Diff since v0.1.0](https://github.test/Owner/Foo.jl/compare/v0.1.0...v1.0.0)\n",
+        "signed": false
+      }
+    },
+    "JuliaRegistries/General": {
+      "refs/heads/main": "d048af80553449657afce71f7af7040f9365dbf5"
+    }
+  },
+  "writes": [
+    {
+      "method": "POST",
+      "path": "/repos/Owner/Foo.jl/releases",
+      "body": {
+        "tag_name": "v1.0.0",
+        "draft": false,
+        "prerelease": false,
+        "generate_release_notes": false,
+        "name": "v1.0.0",
+        "body": "## Foo v1.0.0\n\n[Diff since v0.1.0](https://github.test/Owner/Foo.jl/compare/v0.1.0...v1.0.0)",
+        "target_commitish": "main",
+        "make_latest": "true"
+      },
+      "status": 201
+    }
+  ],
+  "reports": [],
+  "tokens": {
+    "JuliaRegistries/General": [
+      "gh-token"
+    ],
+    "Owner/Foo.jl": [
+      "gh-token"
+    ]
+  },
+  "reads": 17
+}

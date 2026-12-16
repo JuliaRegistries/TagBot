@@ -1,0 +1,51 @@
+{
+  "exit": 0,
+  "log": [],
+  "repos": {
+    "Owner/Foo.jl": {
+      "refs/heads/main": "cae08be1c9d5ee0d402b17800df66925437116af",
+      "refs/tags/v0.1.0": {
+        "commit": "f5957b635597e53c55c1a87296fb408765e8ad27",
+        "tagger": "Author <author@example.com> 1704110400 +0000",
+        "message": "v0.1.0\n",
+        "signed": false
+      },
+      "refs/tags/v0.2.0": {
+        "commit": "cae08be1c9d5ee0d402b17800df66925437116af",
+        "tagger": "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> 1717200000 +0000",
+        "message": "[Diff since v0.1.0](https://github.test/Owner/Foo.jl/compare/v0.1.0...v0.2.0)\n\n**Merged pull requests:**\n- Add *things* & <stuff> \"quoted\" 🎉 (#2) (@alice)\n- Skipped (#4) (@alice)\n- By a bot (#5) (@Copilot)\n- Just after the commit (#6) (@carol)\n\n**Closed issues:**\n- A bug (#20)\n- Question (#21)\n- Plain (#22)\n",
+        "signed": false
+      }
+    },
+    "JuliaRegistries/General": {
+      "refs/heads/main": "1fca350c6ff06d58a61bac7177a60bd68d60f789"
+    }
+  },
+  "writes": [
+    {
+      "method": "POST",
+      "path": "/repos/Owner/Foo.jl/releases",
+      "body": {
+        "tag_name": "v0.2.0",
+        "draft": false,
+        "prerelease": false,
+        "generate_release_notes": false,
+        "name": "v0.2.0",
+        "body": "## Foo v0.2.0\n\n[Diff since v0.1.0](https://github.test/Owner/Foo.jl/compare/v0.1.0...v0.2.0)\n\n\n**Merged pull requests:**\n- Add *things* & <stuff> \"quoted\" 🎉 (#2) (@alice)\n- Skipped (#4) (@alice)\n- By a bot (#5) (@Copilot)\n- Just after the commit (#6) (@carol)\n\n**Closed issues:**\n- A bug (#20)\n- Question (#21)\n- Plain (#22)",
+        "target_commitish": "main",
+        "make_latest": "true"
+      },
+      "status": 201
+    }
+  ],
+  "reports": [],
+  "tokens": {
+    "JuliaRegistries/General": [
+      "gh-token"
+    ],
+    "Owner/Foo.jl": [
+      "gh-token"
+    ]
+  },
+  "reads": 35
+}

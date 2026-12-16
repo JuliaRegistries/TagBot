@@ -256,6 +256,16 @@ make pytest black flake8 mypy
 
 **Test locations**: `test/action/`, `test/web/`, `test/test_tagbot.py`
 
+**Conformance tests** (`test/conformance/`) run TagBot as a program against a local imitation of GitHub and real git repositories, and compare the results with recorded ones. Run them with `make conformance`.
+
+```bash
+# Test another implementation, which is run with `-m tagbot.action` or `-m tagbot.local`
+TAGBOT_PYTHON=/opt/tagbot/bin/tagbot make conformance
+
+# Record new results after an intended change
+TAGBOT_RECORD=1 make conformance
+```
+
 > **Warning**: `poetry run pytest` can silently run against a stale copy of
 > tagbot installed in the venv's site-packages instead of the local sources,
 > making test results not reflect your edits. Use `poetry run python -m pytest`
