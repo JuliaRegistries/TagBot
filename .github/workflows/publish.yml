@@ -12,6 +12,7 @@ on:
         - major
 permissions:
   contents: write
+  packages: write
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -39,8 +40,8 @@ jobs:
       - run: poetry run make publish
         env:
           DOCKER_IMAGE: ghcr.io/juliaregistries/tagbot
-          DOCKER_USERNAME: christopher-dG
-          DOCKER_PASSWORD: ${{ secrets.GHCR_TOKEN }}
+          DOCKER_USERNAME: ${{ github.actor }}
+          DOCKER_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SSH_KEY: ${{ secrets.SSH_KEY }}
       - name: Remove GPG key
