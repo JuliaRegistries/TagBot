@@ -24,6 +24,20 @@ updates:
         patterns:
           - "*"
 
+  - package-ecosystem: 'julia'
+    directories:
+      - '/julia'
+      - '/julia/juliac'
+    schedule:
+      interval: 'monthly'
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 99
+    groups:
+      all-julia-packages:
+        patterns:
+          - "*"
+
   - package-ecosystem: "docker"
     directory: '/'
     schedule:

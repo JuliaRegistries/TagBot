@@ -1,11 +1,9 @@
-"""Runs TagBot as a black box against a `World` and records what it did."""
+"""Runs the image's `python` command, which stands for TagBot, against a `World`."""
 
 import json
 import os
 import re
-import shlex
 import subprocess
-import sys
 
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -16,8 +14,6 @@ from .world import World
 
 HERE = Path(__file__).parent
 ROOT = HERE.parent.parent
-# The program that is run as `<python> -m tagbot.action`.
-PYTHON = shlex.split(os.getenv("TAGBOT_PYTHON", sys.executable))
 TOKEN = "gh-token"
 # Log lines that depend on the implementation or on the time: response headers, rate
 # limits, and the parts between chained tracebacks.
@@ -54,7 +50,6 @@ def environment(world: World) -> Dict[str, str]:
         "HOME": str(home),
         "TMPDIR": str(tmp),
         "LANG": "C.UTF-8",
-        "PYTHONPATH": str(ROOT),
         "GIT_CONFIG_NOSYSTEM": "1",
         "GIT_COMMITTER_DATE": "2024-06-01T00:00:00Z",
         "TAGBOT_TEST_ROOT": str(world.root),
@@ -106,7 +101,7 @@ def _run(
     world: World, args: List[str], env: Dict[str, str], stdin: str = ""
 ) -> Dict[str, Any]:
     proc = subprocess.run(
-        [*PYTHON, *args],
+        ["python", *args],
         env=env,
         cwd=world.root,
         input=stdin,

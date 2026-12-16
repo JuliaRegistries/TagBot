@@ -43,7 +43,7 @@ def on_workflow_dispatch(version: str) -> None:
     if semver.build is not None or semver.prerelease is not None:
         # TODO: It might actually be nice to properly support prereleases.
         raise ValueError("Only major, minor, and patch components should be set")
-    update_pyproject_toml(semver)
+    update_project_files(semver)
     digest = build_and_push_versioned_image(semver)
     update_action_yml(semver, digest)
     release_sha = git_commit(semver)
@@ -91,13 +91,13 @@ def repo_file(*paths: str) -> str:
     return os.path.join(os.path.dirname(__file__), "..", *paths)
 
 
-def update_pyproject_toml(version: VersionInfo) -> None:
-    path = repo_file("pyproject.toml")
-    with open(path) as f:
-        pyproject = f.read()
-    updated = re.sub(r"version = .*", f'version = "{version}"', pyproject, count=1)
-    with open(path, "w") as f:
-        f.write(updated)
+def update_project_files(version: VersionInfo) -> None:
+    for path in [repo_file("pyproject.toml"), repo_file("julia", "Project.toml")]:
+        with open(path) as f:
+            project = f.read()
+        updated = re.sub(r"version = .*", f'version = "{version}"', project, count=1)
+        with open(path, "w") as f:
+            f.write(updated)
 
 
 def update_action_yml(version: VersionInfo, digest: str) -> None:

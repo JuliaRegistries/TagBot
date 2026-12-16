@@ -1,4 +1,4 @@
-.PHONY: test test-docker publish pytest conformance black flake8 mypy build-ApiFunction build-ReportsFunction
+.PHONY: test test-docker publish pytest black flake8 mypy build-ApiFunction build-ReportsFunction
 
 build-ApiFunction build-ReportsFunction:
 	test -f requirements.txt || poetry export --extras web --without-hashes --output requirements.txt
@@ -16,9 +16,6 @@ test-docker:
 
 pytest:
 	python -m pytest --cov tagbot --ignore node_modules --ignore test/conformance
-
-conformance:
-	python -m pytest test/conformance
 
 black:
 	black --check bin stubs tagbot test
