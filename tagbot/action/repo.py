@@ -963,7 +963,8 @@ class Repo:
                 try:
                     _metrics.api_calls += 1
                     commit = self._repo.get_commit(sha)
-                    commit_dt = commit.commit.author.date
+                    # The other dates have no time zone.
+                    commit_dt = commit.commit.author.date.replace(tzinfo=None)
                     self.__commit_datetimes[sha] = commit_dt
                 except Exception as e:
                     logger.debug(
@@ -1216,11 +1217,12 @@ class Repo:
     def _tag_exists(self, version: str) -> bool:
         """Check if a tag already exists."""
         try:
-            self._repo.get_git_ref(f"tags/{version}")
+            # The request is only made when an attribute is read.
+            self._repo.get_git_ref(f"tags/{version}").object
             return True
         except UnknownObjectException:
             return False
-        except GithubException:
+        except (GithubException, RequestException):
             # If we can't check, assume it doesn't exist
             return False
 
@@ -1279,7 +1281,8 @@ class Repo:
         for line in log_output.strip().split("\n"):
             if not line:
                 continue
-            parts = line.split("|", 2)
+            # The message can contain separators too.
+            parts = line.rsplit("|", 2)
             if len(parts) < 3:
                 continue
             message, commit_hash, author = parts
@@ -1630,7 +1633,9 @@ Run these commands locally:
     def create_dispatch_event(self, payload: Mapping[str, object]) -> None:
         """Create a repository dispatch event."""
         # TODO: Remove the comment when PyGithub#1502 is published.
-        self._repo.create_repository_dispatch("TagBot", payload)
+        if self._repo.create_repository_dispatch("TagBot", payload) is False:
+            # For example, GitHub accepts at most 10 versions.
+            logger.warning("Could not create the dispatch event")
 
     def configure_ssh(self, key: str, password: Optional[str], repo: str = "") -> None:
         """Configure the repo to use an SSH key for authentication."""
@@ -1683,8 +1688,9 @@ Run these commands locally:
         os.chmod(home, S_IREAD | S_IWRITE | S_IEXEC)
         logger.debug(f"Set GNUPGHOME to {home}")
         gpg = GPG(gnupghome=home, use_agent=True)
+        # With an empty passphrase, gpg would take one from the start of the key.
         import_result = gpg.import_keys(
-            self._maybe_decode_private_key(key), passphrase=password
+            self._maybe_decode_private_key(key), passphrase=password or None
         )
         if import_result.sec_imported != 1:
             logger.warning(import_result.stderr)
