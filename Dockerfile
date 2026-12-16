@@ -1,18 +1,29 @@
-FROM python:3.15.2-slim AS builder
+FROM julia:1.13.5-trixie AS builder
 
-RUN pip install --no-cache-dir poetry poetry-plugin-export
+RUN apt-get update && apt-get install -y --no-install-recommends binutils gcc libc6-dev
+COPY julia/juliac /juliac
+RUN julia --project=/juliac -e 'using Pkg; Pkg.instantiate()'
 
-COPY pyproject.toml .
-COPY poetry.lock .
-RUN poetry export --all-extras --format requirements.txt --output /root/requirements.txt
+WORKDIR /build/julia
+COPY julia/Project.toml julia/Manifest.toml ./
+# Without the source code, so that changes to it don't download the packages again.
+RUN JULIA_PKG_PRECOMPILE_AUTO=0 julia --project=. -e 'using Pkg; Pkg.instantiate()'
+COPY action.yml ./
+COPY julia/src src
+RUN julia --project=/juliac -e 'using JuliaC; JuliaC.main(ARGS)' -- \
+    --output-exe tagbot --bundle /opt/tagbot --trim=safe --experimental \
+    --cpu-target generic .
+# Error reports use this to name the functions that an error passed through.
+RUN nm --defined-only /opt/tagbot/bin/tagbot | grep ' [tT] julia_' | sort \
+    > /opt/tagbot/bin/tagbot.sym
 
-FROM python:3.15.2-slim
+FROM debian:trixie-slim
 LABEL org.opencontainers.image.source="https://github.com/JuliaRegistries/TagBot"
-RUN apt-get update && apt-get install -y git gnupg make openssh-client
-COPY --from=builder /root/requirements.txt /root/requirements.txt
-RUN pip install --no-cache-dir --requirement /root/requirements.txt
-COPY pyproject.toml /root/pyproject.toml
-COPY action.yml /root/action.yml
-COPY tagbot /root/tagbot
-RUN pip install --no-cache-dir --no-deps /root
-CMD ["python", "-m", "tagbot.action"]
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates git gnupg openssh-client \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=builder /opt/tagbot /opt/tagbot
+# Commands like `python -m tagbot.local` have to keep working.
+COPY julia/python.sh /usr/local/bin/python
+RUN ln -s python /usr/local/bin/tagbot
+CMD ["tagbot"]

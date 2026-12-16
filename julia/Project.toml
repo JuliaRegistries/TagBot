@@ -1,0 +1,21 @@
+name = "TagBot"
+uuid = "5bbd4eb9-893e-4f58-9b62-ceb8f225c49e"
+version = "1.26.3"
+
+[deps]
+Dates = "ade2ca70-3891-5945-98fb-dc099432e06a"
+JSON = "682c06a0-de6a-54ab-a142-c8b1cf79cde6"
+LibCURL = "b27032c2-a3e7-50c8-80cd-2d36dbcbfd21"
+SHA = "ea8e919c-243c-51af-8825-aaa63cd721ce"
+TOML = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
+
+[compat]
+JSON = "1.13"
+LibCURL = "1"
+julia = "1.13"
+
+[extras]
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test"]

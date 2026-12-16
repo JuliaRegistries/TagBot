@@ -1,13 +1,11 @@
 """Checks TagBot's observable behaviour against recorded results.
 
-Set TAGBOT_PYTHON to test another implementation, which is started as
-`$TAGBOT_PYTHON -m tagbot.action` or `$TAGBOT_PYTHON -m tagbot.local`. Set
-TAGBOT_RECORD=1 to record new expected results.
+Run these in the Docker image with `make test-docker`. Set TAGBOT_RECORD=1 to record new
+expected results.
 """
 
 import json
 import os
-import shutil
 import tempfile
 
 from pathlib import Path
@@ -22,8 +20,6 @@ from .world import World
 
 @pytest.mark.parametrize("name", SCENARIOS)
 def test_scenario(name: str) -> None:
-    if name.startswith("gpg") and not shutil.which("gpg") and not os.getenv("CI"):
-        pytest.skip("needs gpg")
     scenario: Callable[[World], Dict[str, Any]] = SCENARIOS[name]
     # The socket of ssh-agent needs a short path.
     with tempfile.TemporaryDirectory(dir="/tmp", ignore_cleanup_errors=True) as root:
@@ -33,9 +29,6 @@ def test_scenario(name: str) -> None:
         finally:
             world.close()
     raw = result.pop("raw")
-    if world.gitlab:
-        # The log has workarounds for what python-gitlab does not support.
-        del result["log"]
     reads = result.pop("reads")
     unexpected = [w for w in result["writes"] if w["status"] == 418]
     assert not unexpected, raw

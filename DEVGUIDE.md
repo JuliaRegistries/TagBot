@@ -28,29 +28,49 @@ TagBot has three components:
 
 | Component | Location | Purpose |
 |-----------|----------|---------|
-| GitHub Action | `tagbot/action/` | Main functionality, runs in Docker |
-| Web Service | `tagbot/web/` | Error reporting API on AWS Lambda (julia-tagbot.com) |
-| Local CLI | `tagbot/local/` | Manual usage outside GitHub Actions |
+| GitHub Action | `julia/` | Main functionality, runs in Docker |
+| Local CLI | `julia/src/local.jl` | Manual usage outside GitHub Actions |
+| Web Service | `tagbot/web/` | Error reporting API on AWS Lambda (julia-tagbot.com), in Python |
 
 ### File Structure
 
 ```
+julia/
+├── Project.toml, Manifest.toml
+├── juliac/               # Version of the compiler
+├── python.sh             # The image's `python` command, see below
+├── src/
+│   ├── TagBot.jl         # Entrypoint
+│   ├── action.jl         # The action: reads the inputs and releases all new versions
+│   ├── local.jl          # Command line interface
+│   ├── registry.jl       # Finds new versions and their commits
+│   ├── release.jl        # Creates releases, merges release branches
+│   ├── changelog.jl      # Data for changelog templates, GitHub's generated notes
+│   ├── conventional.jl   # Changelogs from conventional commits
+│   ├── template.jl       # Parser for templates
+│   ├── evaluate.jl       # Evaluation of templates
+│   ├── report.jl         # Error reports and issues for manual intervention
+│   ├── repo.jl           # Configuration, tags and other data of the repository
+│   ├── git.jl, keys.jl   # Git commands, SSH and GPG keys
+│   ├── host.jl, http.jl  # GitHub and GitLab APIs, requests with retries
+│   └── ...
+└── test/                 # Template tests
 tagbot/
 ├── __init__.py           # LogFormatter, logger
-├── action/
-│   ├── __init__.py       # TAGBOT_WEB, Abort, InvalidProject exceptions
-│   ├── __main__.py       # GitHub Action entrypoint
-│   ├── changelog.py      # Release notes generation (Jinja2)
-│   ├── git.py            # Git command wrapper
-│   ├── gitlab.py         # GitLab API wrapper (optional)
-│   └── repo.py           # Core logic: version discovery, release creation
-├── local/
-│   └── __main__.py       # CLI entrypoint
 └── web/
     ├── __init__.py       # Flask app, /report endpoint
     ├── reports.py        # Error report processing
     └── templates/        # HTML templates
+test/
+├── conformance/          # Tests of the whole action
+└── web/
 ```
+
+### The Julia Program
+
+- It is compiled with `juliac --trim`, see `Dockerfile`. The compiler rejects calls that it can't resolve, so values from JSON, TOML and templates are narrowed with `isa`. It doesn't report calls that always fail; [JET.jl](https://github.com/aviatesk/JET.jl) does.
+- TagBot used to be written in Python. `julia/python.sh` is the image's `python` command, so that `python -m tagbot.local` keeps working.
+- Changelog templates are Jinja templates. `template.jl` and `evaluate.jl` implement the parts of Jinja that are useful for them, and give a clear error for the others. `julia/test/record_templates.py` records what Jinja2 does with the test templates.
 
 ---
 
@@ -60,7 +80,7 @@ tagbot/
 
 **Private registries**: With `registry_ssh` input, the registry is cloned via SSH instead of the API.
 
-**GitLab support**: `gitlab.py` provides a PyGithub-compatible wrapper for python-gitlab.
+**GitLab support**: Only tags can be created, not releases.
 
 **SSH keys**: Used when `GITHUB_TOKEN` can't push (e.g. protected branches, workflow files).
 
@@ -210,16 +230,16 @@ aws lambda update-function-configuration --profile julia_tagbot --region us-east
 
 | Item | Value |
 |------|-------|
-| Language | Python 3.12+ (Docker uses 3.15, Lambda uses 3.12) |
+| Language | Julia 1.13 (action), Python 3.12+ (web service, release script; Lambda uses 3.12) |
 | Formatter | black |
 | Linter | flake8 |
 | Type Checker | mypy (stubs in `stubs/`) |
-| Tests | pytest |
-| Package Manager | pip (pyproject.toml) |
+| Tests | pytest, also for the action |
+| Package Manager | Pkg (julia/Project.toml), pip (pyproject.toml) |
 
 ### Coding Conventions
 
-**Style**:
+**Style** (Python):
 - `black` formatting, 88 char lines
 - Type hints on all functions
 - Prefer `Optional[X]` over `X | None`
@@ -245,7 +265,7 @@ aws lambda update-function-configuration --profile julia_tagbot --region us-east
 ```bash
 # Setup
 python3 -m venv .venv && source .venv/bin/activate
-pip install '.[all]' && pip install pytest pytest-cov black flake8 mypy boto3
+pip install '.[web]' && pip install pytest pytest-cov black flake8 mypy boto3
 
 # Run all checks
 make test
@@ -254,16 +274,19 @@ make test
 make pytest black flake8 mypy
 ```
 
-**Test locations**: `test/action/`, `test/web/`, `test/test_tagbot.py`
+**Test locations**: `test/web/`, `test/test_tagbot.py`, `test/conformance/`, `julia/test/`
 
-**Conformance tests** (`test/conformance/`) run TagBot as a program against a local imitation of GitHub and real git repositories, and compare the results with recorded ones. Run them with `make conformance`.
+**Conformance tests** (`test/conformance/`) run TagBot as a program against a local imitation of GitHub and real git repositories, and compare the results with recorded ones. Most were recorded with the Python version, so a change in them can be a change for users.
 
 ```bash
-# Test another implementation, which is run with `-m tagbot.action` or `-m tagbot.local`
-TAGBOT_PYTHON=/opt/tagbot/bin/tagbot make conformance
+# Build the image and run them in it
+make test-docker
 
 # Record new results after an intended change
-TAGBOT_RECORD=1 make conformance
+TAGBOT_RECORD=1 make test-docker
+
+# Test the templates
+julia --project=julia -e 'using Pkg; Pkg.test()'
 ```
 
 > **Warning**: `poetry run pytest` can silently run against a stale copy of

@@ -1,0 +1,358 @@
+{
+ "data": {
+  "package": "Foo",
+  "version": "v1.2.0",
+  "previous_release": "v1.1.0",
+  "compare_url": "https://github.com/O/Foo.jl/compare/v1.1.0...v1.2.0",
+  "version_url": "https://github.com/O/Foo.jl/tree/v1.2.0",
+  "sha": "0123456789abcdef0123456789abcdef01234567",
+  "custom": "Some *notes*\n\n- a\n- b",
+  "backport": false,
+  "yanked": false,
+  "none": null,
+  "pulls": [
+   {
+    "number": 3,
+    "title": "feat: Add *x*",
+    "body": "Body\nmore",
+    "labels": [
+     "enhancement"
+    ],
+    "url": "https://github.com/O/Foo.jl/pull/3",
+    "author": {
+     "name": "Alice A.",
+     "username": "alice",
+     "url": "https://gh/alice"
+    },
+    "merger": {
+     "name": "Bob",
+     "username": "bob",
+     "url": "https://gh/bob"
+    }
+   },
+   {
+    "number": 10,
+    "title": "fix(io): it's \"broken\" <b>",
+    "body": null,
+    "labels": [
+     "bug",
+     "API"
+    ],
+    "url": "https://github.com/O/Foo.jl/pull/10",
+    "author": {
+     "name": "Bob",
+     "username": "bob",
+     "url": "https://gh/bob"
+    },
+    "merger": {
+     "name": "Bob",
+     "username": "bob",
+     "url": "https://gh/bob"
+    }
+   },
+   {
+    "number": 7,
+    "title": "Überarbeitung 🎉 der doku",
+    "body": "",
+    "labels": [
+     "documentation"
+    ],
+    "url": "https://github.com/O/Foo.jl/pull/7",
+    "author": {
+     "name": "Alice A.",
+     "username": "alice",
+     "url": "https://gh/alice"
+    },
+    "merger": {
+     "name": "Bob",
+     "username": "bob",
+     "url": "https://gh/bob"
+    }
+   },
+   {
+    "number": 12,
+    "title": "bump version",
+    "body": "x",
+    "labels": [],
+    "url": "https://github.com/O/Foo.jl/pull/12",
+    "author": {
+     "name": "bot[bot]",
+     "username": "bot[bot]",
+     "url": "https://gh/bot[bot]"
+    },
+    "merger": {
+     "name": "Bob",
+     "username": "bob",
+     "url": "https://gh/bob"
+    }
+   }
+  ],
+  "issues": [
+   {
+    "number": 5,
+    "title": "Crash",
+    "body": "Help",
+    "labels": [
+     "bug"
+    ],
+    "url": "https://github.com/O/Foo.jl/issues/5",
+    "author": {
+     "name": "Alice A.",
+     "username": "alice",
+     "url": "https://gh/a"
+    },
+    "closer": {}
+   }
+  ]
+ },
+ "cases": [
+  {
+   "template": "## {{ package }} {{ version }}\n{% if yanked %}\n\n:warning: **This release has been yanked from the registry.**\n{% endif -%}\n{% if previous_release %}\n\n[Diff since {{ previous_release }}]({{ compare_url }})\n{% endif %}\n\n{% if custom %}\n{{ custom }}\n{% endif %}\n\n{% if backport %}\nThis release has been identified as a backport.\nAutomated changelogs for backports tend to be wildly incorrect.\nTherefore, the list of issues and pull requests is hidden.\n<!--\n{% endif %}\n{% if pulls %}\n**Merged pull requests:**\n{% for pull in pulls %}\n- {{ pull.title }} (#{{ pull.number }}) (@{{ pull.author.username }})\n{% endfor %}\n{% endif %}\n\n{% if issues %}\n**Closed issues:**\n{% for issue in issues %}\n- {{ issue.title }} (#{{ issue.number }})\n{% endfor %}\n{% endif %}\n\n{% if backport %}\n-->\n{% endif %}\n",
+   "expected": "## Foo v1.2.0\n\n[Diff since v1.1.0](https://github.com/O/Foo.jl/compare/v1.1.0...v1.2.0)\n\nSome *notes*\n\n- a\n- b\n\n**Merged pull requests:**\n- feat: Add *x* (#3) (@alice)\n- fix(io): it's \"broken\" <b> (#10) (@bob)\n- Überarbeitung 🎉 der doku (#7) (@alice)\n- bump version (#12) (@bot[bot])\n\n**Closed issues:**\n- Crash (#5)\n\n"
+  },
+  {
+   "template": "{% if yanked %}\nA\n{% endif -%}\n\n\n  {%- if custom %}\nB {% elif backport %}C{% else %}D{% endif %}\n  tail  \n\n",
+   "expected": "B   tail  \n"
+  },
+  {
+   "template": "a {#- comment -#}\n\n b {# x #}\nc\n{% raw %}{{ x }} {% if %}{% endraw %}\nd {%- raw -%} \n e {% endraw -%}  f",
+   "expected": "ab c\n{{ x }} {% if %}de f"
+  },
+  {
+   "template": "{% if a +%}\nx\n{% endif %}{{ '}}' }}{{ \"%}\" ~ '\\n\\'\\x41\\u00e9' }}{{ {'a': {'b': 1}}['a'].b }}",
+   "expected": "}}%}\n'Aé1"
+  },
+  {
+   "template": "{% for p in pulls %}\n{{ loop.index }}/{{ loop.length }} {{ loop.first }} {{ loop.last }} {{ loop.revindex0 }} {{ p.number }}{% if not loop.last %}, {% endif %}\n{% else %}none{% endfor %}\n",
+   "expected": "1/4 True False 3 3, 2/4 False False 2 10, 3/4 False False 1 7, 4/4 False True 0 12"
+  },
+  {
+   "template": "{% for p in pulls if 'bug' in p.labels or \"API\" in p.labels %}{{ p.title }}|{% endfor %}{% for p in nothing_here %}x{% else %}empty{% endfor %}",
+   "expected": "fix(io): it's \"broken\" <b>|empty"
+  },
+  {
+   "template": "{% for p in pulls %}{{ loop.cycle('a', 'b') }}{{ loop.previtem.number if loop.previtem }}{{ loop.nextitem is defined }} {% endfor %}",
+   "expected": "aTrue b3True a10True b7False "
+  },
+  {
+   "template": "{% set ns = namespace(items=[], n=0) %}{% for p in pulls %}{% set ns.items = ns.items + [p.number] %}{% set ns.n = ns.n + 1 %}{% endfor %}{{ ns.items }} {{ ns.n }} {{ ns.items | length }}",
+   "expected": "[3, 10, 7, 12] 4 4"
+  },
+  {
+   "template": "{% set x = 1 %}{% for i in range(3) %}{% set x = i %}{% endfor %}{{ x }}{% if true %}{% set x = 5 %}{% endif %}{{ x }}",
+   "expected": "15"
+  },
+  {
+   "template": "{% set a, b = 1, 'two' %}{{ a }}{{ b }}{% set c %}block {{ a }}\n{% endset %}[{{ c }}]{% set d | upper | trim %} up {% endset %}[{{ d }}]",
+   "expected": "1two[block 1\n][UP]"
+  },
+  {
+   "template": "{% macro item(p, mark='-', end='.') %}\n{{ mark }} {{ p.title }}{{ end }}\n{% endmacro %}\n{% for p in pulls %}{{ item(p) }}{{ item(p, end='!') }}{{ item(p, '*') | trim }}{% endfor %}",
+   "expected": "- feat: Add *x*.\n- feat: Add *x*!\n* feat: Add *x*.- fix(io): it's \"broken\" <b>.\n- fix(io): it's \"broken\" <b>!\n* fix(io): it's \"broken\" <b>.- Überarbeitung 🎉 der doku.\n- Überarbeitung 🎉 der doku!\n* Überarbeitung 🎉 der doku.- bump version.\n- bump version!\n* bump version."
+  },
+  {
+   "template": "{% macro m() %}{{ version }}{{ outer is defined }}{% endmacro %}{% with outer = 1, b = 2 %}{{ outer + b }}{{ m() }}{% endwith %}{{ outer is defined }}",
+   "expected": "3v1.2.0FalseFalse"
+  },
+  {
+   "template": "{% filter upper | replace('FOO', 'bar') %}{{ package }} and {{ version }}{% endfilter %}",
+   "expected": "bar AND V1.2.0"
+  },
+  {
+   "template": "{{ pulls | map(attribute='author.username') | unique | sort | join(', ') }} {{ pulls | map(attribute='title') | map('upper') | list }}",
+   "expected": "alice, bob, bot[bot] ['FEAT: ADD *X*', 'FIX(IO): IT\\'S \"BROKEN\" <B>', 'ÜBERARBEITUNG 🎉 DER DOKU', 'BUMP VERSION']"
+  },
+  {
+   "template": "{{ pulls | selectattr('author.username', 'equalto', 'alice') | map(attribute='number') | list }} {{ pulls | rejectattr('labels') | map(attribute='number') | join('+') }} {{ [1,2,3,4] | select('odd') | list }} {{ [1,0,none,'a',''] | reject | list }}",
+   "expected": "[3, 7] 12 [1, 3] [0, None, '']"
+  },
+  {
+   "template": "{% for user, ps in pulls | groupby('author.username') %}{{ user }}: {{ ps | map(attribute='number') | join(',') }}; {% endfor %}{% for g in pulls | groupby('merger.name') %}{{ g.grouper }} {{ g.list | length }}{% endfor %}",
+   "expected": "alice: 3,7; bob: 10; bot[bot]: 12; Bob 4"
+  },
+  {
+   "template": "{{ pulls | sort(attribute='number') | map(attribute='number') | list }} {{ pulls | sort(attribute='number', reverse=true) | map(attribute='number') | list }} {{ ['b','A','c'] | sort }} {{ ['b','A','c'] | sort(case_sensitive=true) }} {{ (pulls | sort(attribute='author.username,number'))[0].number }}",
+   "expected": "[3, 7, 10, 12] [12, 10, 7, 3] ['A', 'b', 'c'] ['A', 'b', 'c'] 3"
+  },
+  {
+   "template": "{{ 7 / 2 }} {{ 7 // 2 }} {{ -7 // 2 }} {{ 7 % 3 }} {{ -7 % 3 }} {{ 2 ** 10 }} {{ 2 + 3 * 4 - 1 }} {{ (2 + 3) * 4 }} {{ 1.5 + 1 }} {{ -2 ** 2 }} {{ 10 / 5 }} {{ 1e3 }} {{ 0.1 + 0.2 }} {{ 1_000 }}",
+   "expected": "3.5 3 -4 1 2 1024 13 20 2.5 4 2.0 1000.0 0.30000000000000004 1000"
+  },
+  {
+   "template": "{{ 1 ~ 'a' ~ none ~ true ~ 1.0 }} {{ 'ab' * 3 }} {{ 'a' 'b' }} {{ [1] + [2, 'x'] }} {{ (1, 2) + (3,) }} {{ (1,) }} {{ () }} {{ {} }} {{ {'k': [1, none], 'b': \"it's\"} }}",
+   "expected": "1aNoneTrue1.0 ababab ab [1, 2, 'x'] (1, 2, 3) (1,) () {} {'k': [1, None], 'b': \"it's\"}"
+  },
+  {
+   "template": "{{ 1 < 2 < 3 }} {{ 1 < 2 > 3 }} {{ 'a' < 'b' }} {{ 1 == 1.0 }} {{ true == 1 }} {{ 'x' != 'y' }} {{ 3 in [1, 2] }} {{ 3 not in [1, 2] }} {{ 'oo' in 'Foo' }} {{ not 1 == 2 }} {{ [1, 2] == [1, 2] }} {{ none == false }}",
+   "expected": "True False True True True True False True True True True False"
+  },
+  {
+   "template": "{{ 'yes' if pulls else 'no' }} {{ 'x' if backport }}| {{ none or 'fallback' }} {{ '' and 1 }}| {{ 0 or [] or 'z' }} {{ 1 and 2 }} {{ 'a' if yanked else 'b' if custom else 'c' }}",
+   "expected": "yes | fallback | z 2 b"
+  },
+  {
+   "template": "{{ missing }}|{{ missing is defined }}|{{ missing is undefined }}|{{ package.nope }}|{{ pulls[99] }}|{{ missing | default('d') }}|{{ '' | default('e') }}|{{ '' | default('f', true) }}|{{ none | d('g', boolean=true) }}",
+   "expected": "|False|True|||d||f|g"
+  },
+  {
+   "template": "{{ missing.attr }}",
+   "error": "'missing' is undefined"
+  },
+  {
+   "template": "{{ missing + 1 }}",
+   "error": "'missing' is undefined"
+  },
+  {
+   "template": "{{ 1 + 'a' }}",
+   "error": "unsupported operand type(s) for +: 'int' and 'str'"
+  },
+  {
+   "template": "{{ pulls[0].title.nope() }}",
+   "error": "'str object' has no attribute 'nope'"
+  },
+  {
+   "template": "{{ 'a' | nofilter }}",
+   "error": "No filter named 'nofilter'."
+  },
+  {
+   "template": "{% if %}",
+   "error": "Expected an expression, got 'end of statement block'"
+  },
+  {
+   "template": "{% for x in %}{% endfor %}",
+   "error": "Expected an expression, got 'end of statement block'"
+  },
+  {
+   "template": "{% if a %}",
+   "error": "Unexpected end of template. Jinja was looking for the following tags: 'elif' or 'else' or 'endif'. The innermost block that needs to be closed is 'if'."
+  },
+  {
+   "template": "{{ a",
+   "error": "unexpected end of template, expected 'end of print statement'."
+  },
+  {
+   "template": "{% endif %}",
+   "error": "Encountered unknown tag 'endif'."
+  },
+  {
+   "template": "{% nope %}",
+   "error": "Encountered unknown tag 'nope'."
+  },
+  {
+   "template": "{{ 1 is nothing_like_it }}",
+   "error": "No test named 'nothing_like_it'."
+  },
+  {
+   "template": "{{ 1 // 0 }}",
+   "error": "integer division or modulo by zero"
+  },
+  {
+   "template": "{{ 'abc' < 1 }}",
+   "error": "'<' not supported between instances of 'str' and 'int'"
+  },
+  {
+   "template": "{% for a, b in [[1, 2, 3]] %}{% endfor %}",
+   "error": "too many values to unpack (expected 2)"
+  },
+  {
+   "template": "{% set t = pulls[1].title %}{{ t.split(':', 1)[1] | trim }} {{ t.split() }} {{ t.split(' ', 1) }} {{ t.startswith('fix') }} {{ t.startswith(('feat', 'fix')) }} {{ t.endswith('>') }} {{ t.upper() }} {{ t.replace('b', 'B') }} {{ t.find('it') }} {{ t.find('zz') }} {{ t.count('b') }} {{ t.partition('(') }}",
+   "expected": "it's \"broken\" <b> ['fix(io):', \"it's\", '\"broken\"', '<b>'] ['fix(io):', 'it\\'s \"broken\" <b>'] True True True FIX(IO): IT'S \"BROKEN\" <B> fix(io): it's \"Broken\" <B> 9 -1 2 ('fix', '(', 'io): it\\'s \"broken\" <b>')"
+  },
+  {
+   "template": "{{ ' x '.strip() }}|{{ 'xxaxx'.strip('x') }}|{{ 'xxaxx'.lstrip('x') }}|{{ 'xxaxx'.rstrip('x') }}|{{ 'a-b-c'.rsplit('-', 1) }}|{{ 'a\\nb\\n'.splitlines() }}|{{ '-'.join(['a', 'b']) }}|{{ '12'.isdigit() }}|{{ 'hello wORLD'.title() }}|{{ 'hello wORLD'.capitalize() }}|{{ 'v1.0'.removeprefix('v') }}|{{ 'a.jl'.removesuffix('.jl') }}|{{ ' a  b '.split() }}|{{ ''.split() }}|{{ ''.split(',') }}",
+   "expected": "x|a|axx|xxa|['a-b', 'c']|['a', 'b']|a-b|True|Hello World|Hello world|1.0|a|['a', 'b']|[]|['']"
+  },
+  {
+   "template": "{% set l = [3, 1] %}{% set _ = l.append(2) %}{{ l }}{{ l.pop() }}{{ l }}{{ l.index(1) }}{{ l.count(3) }}{% set _ = l.extend([9, 8]) %}{% set _ = l.insert(0, 'i') %}{{ l }}{{ l.pop(0) }}{{ l.reverse() }}{{ l }}",
+   "expected": "[3, 1, 2]2[3, 1]11['i', 3, 1, 9, 8]iNone[8, 9, 1, 3]"
+  },
+  {
+   "template": "{% set d = {'a': 1, 'b': 2} %}{{ d.items() | list }} {{ d.keys() | list }} {{ d.values() | list }} {{ d.get('a') }} {{ d.get('z') }} {{ d.get('z', 0) }} {{ d['b'] }} {{ d | length }} {% for k, v in d.items() %}{{ k }}={{ v }} {% endfor %}{% for k in d %}{{ k }}{% endfor %} {{ d | dictsort(reverse=true) }} {% for k, v in d | dictsort %}{{ k }}{{ v }}{% endfor %}{% set _ = d.update({'c': 3}) %}{{ d }}{{ 'a' in d }} {{ dict(x=1, y='z') }}",
+   "expected": "[('a', 1), ('b', 2)] ['a', 'b'] [1, 2] 1 None 0 2 2 a=1 b=2 ab [('b', 2), ('a', 1)] a1b2{'a': 1, 'b': 2, 'c': 3}True {'x': 1, 'y': 'z'}"
+  },
+  {
+   "template": "{{ 'hello world-foo' | title }} {{ 'heLLo' | capitalize }} {{ 'ab' | upper }} {{ ' x ' | trim }}. {{ 'xax' | trim('x') }} {{ 'aaa' | replace('a', 'b', 2) }} {{ '<a href=\"x\">&' | e }} {{ 'a b/ü' | urlencode }} {{ 'a b  c' | wordcount }} [{{ 'ab' | center(7) }}] [{{ 'abc' | center(8) }}]",
+   "expected": "Hello World-Foo Hello AB x. a bba &lt;a href=&#34;x&#34;&gt;&amp; a%20b/%C3%BC 3 [   ab  ] [  abc   ]"
+  },
+  {
+   "template": "{{ pulls[2].title | truncate(10) }}|{{ 'foo bar baz qux' | truncate(9) }}|{{ 'foo bar baz qux' | truncate(9, true) }}|{{ 'foo bar baz qux' | truncate(11) }}|{{ 'foo bar baz qux' | truncate(11, False, '...', 0) }}|{{ 'a\\nb\\n\\nc' | indent }}|{{ 'a\\nb' | indent(2, true) }}",
+   "expected": "Überarb...|foo...|foo ba...|foo bar baz qux|foo bar...|a\n    b\n\n    c|  a\n  b"
+  },
+  {
+   "template": "{{ [1, 2, 3] | sum }} {{ pulls | sum(attribute='number') }} {{ [1, 5, 3] | max }} {{ [4, 2] | min }} {{ (pulls | max(attribute='number')).number }} {{ [1, 2, 3] | first }} {{ [1, 2, 3] | last }} {{ 'abc' | reverse }} {{ [1, 2] | reverse | list }} {{ 'abc' | list }} {{ [] | first }}| {{ 42.7 | int }} {{ '13' | int }} {{ 'x' | int(5) }} {{ '1.5' | float }} {{ 2.567 | round(2) }} {{ 2.1 | round(0, 'ceil') }} {{ 2.5 | round }} {{ -3 | abs }} {{ 5 | string ~ 'x' }}",
+   "expected": "6 32 5 2 12 1 3 cba [2, 1] ['a', 'b', 'c'] | 42 13 5 1.5 2.57 3.0 2.0 3 5x"
+  },
+  {
+   "template": "{{ {'a': [1, 2.5, none, true, \"<'&>\"], 'é': 'ü'} | tojson }} {{ [1, {'a': 2}] | tojson(indent=2) }} {{ [] | tojson }}",
+   "expected": "{\"a\": [1, 2.5, null, true, \"\\u003c\\u0027\\u0026\\u003e\"], \"\\u00e9\": \"\\u00fc\"} [\n  1,\n  {\n    \"a\": 2\n  }\n] []"
+  },
+  {
+   "template": "{{ '%s has %d of %.2f%%' % ('a', 3, 4.5) }} {{ '%s' % 'x' }}",
+   "expected": "a has 3 of 4.50% x"
+  },
+  {
+   "template": "{{ 'abcdef'[1:3] }} {{ 'abcdef'[:-1] }} {{ 'abcdef'[::2] }} {{ 'abcdef'[::-1] }} {{ [1,2,3,4][1:] }} {{ sha[:7] }} {{ 'übung'[1:] }} {{ pulls[0]['title'] }} {{ pulls[-1].number }} {{ (1,2,3)[0:2] }}",
+   "expected": "bc abcde ace fedcba [2, 3, 4] 0123456 bung feat: Add *x* 12 (1, 2)"
+  },
+  {
+   "template": "{{ 3 is odd }} {{ 4 is even }} {{ 9 is divisibleby 3 }} {{ 9 is divisibleby(4) }} {{ none is none }} {{ 'a' is string }} {{ 1 is number }} {{ [1] is iterable }} {{ {} is mapping }} {{ 1 is not string }} {{ 2 is in [1, 2] }} {{ 'a' is eq 'a' }} {{ 3 is gt 2 }} {{ true is boolean }} {{ 'abc' is lower }} {{ 1.0 is float }} {{ 1 is integer }} {{ [] is sequence }}",
+   "expected": "True True True False True True True True True True True True True True True True True True"
+  },
+  {
+   "template": "{{ range(3) | list }} {{ range(1, 7, 2) | list }} {{ range(5, 0, -2) | list }} {% for i in range(2) %}{% for j in range(2) %}{{ i }}{{ j }}{{ loop.index }} {% endfor %}{{ loop.index }}{% endfor %}",
+   "expected": "[0, 1, 2] [1, 3, 5] [5, 3, 1] 001 012 1101 112 2"
+  },
+  {
+   "template": "{{ pulls[0].body }}|{{ pulls[1].body }}|{{ issues[0].closer }}|{{ issues[0].closer.name }}|{{ none }}|{{ pulls[0].labels }}|{% if issues[0].closer %}x{% else %}y{% endif %}|{{ pulls[1].title | upper | lower }}",
+   "expected": "Body\nmore|None|{}||None|['enhancement']|y|fix(io): it's \"broken\" <b>"
+  },
+  {
+   "template": "line1\nline2 {{ version -}}   \n  x {{- version }} \n\n{%- if true -%}\n  y  \n{%- endif -%}\n z\n",
+   "expected": "line1\nline2 v1.2.0xv1.2.0yz"
+  },
+  {
+   "template": "{{ 0.00001 }} {{ 123456789.5 }} {{ 1e16 }} {{ 1e22 }} {{ 0.0001 }} {{ 1234567.0 }} {{ 3.14 }} {{ 1.0e-7 }} {{ 100000000000000000000.0 }}",
+   "expected": "1e-05 123456789.5 1e+16 1e+22 0.0001 1234567.0 3.14 1e-07 1e+20"
+  },
+  {
+   "template": "{% for p in pulls | reverse %}{{ p.number }} {% endfor %}{% for a in (1, 2), (3, 4) %}{{ a[0] }}{% endfor %}{% for a, b in [(1, 2), (3, 4)] %}{{ a }}{{ b }}{% endfor %}",
+   "expected": "12 7 10 3 131234"
+  },
+  {
+   "template": "{{ pulls | map(attribute='nope', default='q') | join }} {{ ['a', 'B', 'b'] | unique | list }} {{ pulls | join(', ', attribute='number') }}",
+   "expected": "qqqq ['a', 'B'] 3, 10, 7, 12"
+  },
+  {
+   "template": "{{ pulls | selectattr('author.username', '==', 'alice') | map(attribute='number') | list }} {{ [1, 2, 3] | select('>=', 2) | list }} {{ [1, 2, 3] | reject('!=', 2) | list }} {{ [1, 2] | select('<', 2) | list }}",
+   "expected": "[3, 7] [2, 3] [2] [1]"
+  },
+  {
+   "template": "{% set comma = joiner() %}{% for p in pulls %}{{ comma() }}{{ p.number }}{% endfor %} {% set row = cycler('odd', 'even') %}{{ row.next() }} {{ row.next() }} {{ row.current }} {{ row.next() }}{{ row.reset() or '' }} {{ row.current }}",
+   "expected": "3, 10, 7, 12 odd even odd odd odd"
+  },
+  {
+   "template": "{% for p in pulls %}{% if loop.changed(p.author.username) %}{{ p.author.username }}: {% endif %}{{ p.number }} {% endfor %}",
+   "expected": "alice: 3 bob: 10 alice: 7 bot[bot]: 12 "
+  },
+  {
+   "template": "{{ 'PR {} by {}'.format(3, 'x') }} {{ '{1}{0} {{}} {a}'.format(1, 2, a='b') }} {{ 'ABCß'.casefold() }} {{ '%s-%d' | format('a', 3) }}",
+   "expected": "PR 3 by x 21 {} b abcss a-3"
+  },
+  {
+   "template": "{{ '%02d|%5d|%-5d|%+d|%05d|%6.2f|%-4s|%4s|%.2s|%5d%%' % (3, 42, 42, 7, -42, 3.14159, 'ab', 'ab', 'abc', -3) }}",
+   "expected": "03|   42|42   |+7|-0042|  3.14|ab  |  ab|ab|   -3%"
+  },
+  {
+   "template": "{{ range(7) | batch(3) | list }} {{ range(7) | batch(3, 'x') | list }} {{ range(7) | slice(3) | list }} {{ range(7) | slice(3, 'x') | list }}",
+   "expected": "[[0, 1, 2], [3, 4, 5], [6]] [[0, 1, 2], [3, 4, 5], [6, 'x', 'x']] [[0, 1, 2], [3, 4], [5, 6]] [[0, 1, 2], [3, 4, 'x'], [5, 6, 'x']]"
+  },
+  {
+   "template": "{{ '<p>a  <b>b</b><!-- c --> &amp; &lt;d</p>' | striptags }} {{ '<a>' | forceescape }}",
+   "expected": "a b & <d &lt;a&gt;"
+  },
+  {
+   "template": "{{ 'x' | nope }}",
+   "error": "No filter named 'nope'."
+  }
+ ]
+}
