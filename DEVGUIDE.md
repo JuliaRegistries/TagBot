@@ -85,6 +85,14 @@ When auto-tagging fails due to workflow file changes or other manual interventio
 3. Run with desired version bump (major/minor/patch) and approve the `production` environment gate
 4. The workflow builds and pushes the versioned Docker image, commits the version bump to master, creates the Git tag and GitHub release, pushes floating Docker tags (`latest`, `{major}`, `{major}.{minor}`), and commits updated SHA pins to `example.yml`, `README.md`, and other doc files
 
+### Release Credentials
+
+- `SSH_KEY`: private half of this repo's only write deploy key. It pushes to master and moves the `v*` and `latest` tags, which a tag ruleset blocks for everyone else.
+- `GPG_SIGNING_KEY`: signs the release commits.
+- Docker images are pushed with the workflow's `GITHUB_TOKEN`.
+
+Keep these secrets in the `production` environment, not at repository level, where any workflow on any branch can read them. Don't add other write deploy keys: the ruleset bypass applies to all of them.
+
 ---
 
 ## Deploying the Web Service
