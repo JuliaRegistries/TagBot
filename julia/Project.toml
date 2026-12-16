@@ -11,7 +11,7 @@ SHA = "ea8e919c-243c-51af-8825-aaa63cd721ce"
 TOML = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
 
 [sources]
-JinjaTemplates = {url = "https://github.com/IanButterworth/JinjaTemplates.jl", rev = "1f0987b5b9c1b56447498244eda91c58eb78e20f"}
+JinjaTemplates = {rev = "6a14576762f72cb7f68e44b35f53ee5de0132005", url = "https://github.com/IanButterworth/JinjaTemplates.jl"}
 
 [compat]
 JSON = "1.13"

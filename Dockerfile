@@ -1,4 +1,4 @@
-FROM julia:1.13.5-trixie AS builder
+FROM julia:1.13.5-trixie@sha256:a3e5e489040e66658cbd27708daeefc0643274fa8524d925540708b35156bc54 AS builder
 
 RUN apt-get update && apt-get install -y --no-install-recommends binutils gcc libc6-dev
 COPY julia/juliac /juliac
@@ -14,7 +14,7 @@ RUN julia --project=/juliac -e 'using JuliaC; JuliaC.main(ARGS)' -- \
     --output-exe tagbot --bundle /opt/tagbot --trim=safe --experimental \
     --cpu-target generic .
 # Error reports use this to name the functions that an error passed through.
-RUN nm --defined-only /opt/tagbot/bin/tagbot | grep ' [tT] julia_' | sort \
+RUN nm --defined-only --print-size /opt/tagbot/bin/tagbot | grep ' [tT] julia_' | sort \
     > /opt/tagbot/bin/tagbot.sym
 
 # The files for AWS Lambda.
@@ -22,7 +22,7 @@ FROM scratch AS lambda
 COPY --from=builder /opt/tagbot /
 COPY julia/bootstrap /
 
-FROM debian:trixie-slim AS action
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS action
 LABEL org.opencontainers.image.source="https://github.com/JuliaRegistries/TagBot"
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates git gnupg openssh-client \

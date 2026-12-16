@@ -146,7 +146,7 @@ function custom_release_notes(r::Repo, tag::String)::Union{String,Nothing}
     # Older pull requests have them as a block quote.
     m = match(r"<!-- BEGIN RELEASE NOTES -->(.*)<!-- END RELEASE NOTES -->"s, pull.body)
     m === nothing && return nothing
-    quoted_lines = split(something(m[1]), '\n')
+    quoted_lines = split(replace(something(m[1]), "\r\n" => "\n"), '\n')
     return String(strip(join([chop(l; head=2, tail=0) for l in quoted_lines], "\n")))
 end
 

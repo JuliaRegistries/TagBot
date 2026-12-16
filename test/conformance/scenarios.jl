@@ -89,7 +89,7 @@ end
 scenario("release_full_template") do w
     repo, registry, shas = setup(w)
     add_items(repo)
-    registry_pr(registry, "0.2.0", shas[2]; notes="\n> Old style\n> notes\n")
+    registry_pr(registry, "0.2.0", shas[2]; notes="\n> Old style\r\n> notes\n")
     run_action(w, "changelog" => FULL_TEMPLATE)
 end
 
