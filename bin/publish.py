@@ -53,7 +53,7 @@ def on_workflow_dispatch(version: str) -> None:
     push_floating_tags()
     # Pin refs after everything that uses GITHUB_TOKEN: this commit modifies
     # .github/workflows/tagbot.yml, and pushing workflow file changes to the
-    # default branch can cause GitHub to invalidate the running GITHUB_TOKEN.
+    # default branch is suspected of invalidating the running GITHUB_TOKEN.
     update_action_ref_pins(semver, release_sha)
     git("add", "--all")
     has_changes = (

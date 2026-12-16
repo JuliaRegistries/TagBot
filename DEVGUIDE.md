@@ -89,7 +89,7 @@ When auto-tagging fails due to workflow file changes or other manual interventio
 
 - `SSH_KEY`: private half of this repo's only write deploy key. It pushes to master and moves the `v*` and `latest` tags, which a tag ruleset blocks for everyone else.
 - `GPG_SIGNING_KEY`: signs the release commits.
-- Docker images are pushed with the workflow's `GITHUB_TOKEN`.
+- Docker images are pushed with the workflow's `GITHUB_TOKEN`. This needs the TagBot repo to have the Write role under "Manage Actions access" in the container package's settings. That role covers every workflow in the repo, so image pushes are not limited to approved releases.
 
 Keep these secrets in the `production` environment, not at repository level, where any workflow on any branch can read them. Don't add other write deploy keys: the ruleset bypass applies to all of them.
 
