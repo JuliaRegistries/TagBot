@@ -1,0 +1,56 @@
+{
+  "exit": 0,
+  "log": [
+    "Found 1 total versions in registry",
+    "Version check complete: 1 new versions found (checked 1 total versions in N.NNs)",
+    "Version v0.1.0 has the most recent commit, will be marked as latest",
+    "Processing version v0.1.0 (f5957b635597e53c55c1a87296fb408765e8ad27)",
+    "Generating changelog for version v0.1.0 (f5957b635597e53c55c1a87296fb408765e8ad27)",
+    "::warning ::No registry pull request was found for this version",
+    "Creating GitHub release v0.1.0 at f5957b635597e53c55c1a87296fb408765e8ad27",
+    "GitHub release v0.1.0 created successfully",
+    "Successfully released v0.1.0",
+    "Successfully released versions: v0.1.0"
+  ],
+  "repos": {
+    "Owner/Foo.jl": {
+      "refs/heads/main": "f5957b635597e53c55c1a87296fb408765e8ad27",
+      "refs/tags/v0.1.0": {
+        "commit": "f5957b635597e53c55c1a87296fb408765e8ad27",
+        "tagger": "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> 1717200000 +0000",
+        "message": "**Merged pull requests:**\n- Before the first version (#1) (@alice)\n",
+        "signed": false
+      }
+    },
+    "JuliaRegistries/General": {
+      "refs/heads/main": "e46ce973c8776957921768e768851b61f7c22071"
+    }
+  },
+  "writes": [
+    {
+      "method": "POST",
+      "path": "/repos/Owner/Foo.jl/releases",
+      "body": {
+        "tag_name": "v0.1.0",
+        "draft": false,
+        "prerelease": false,
+        "generate_release_notes": false,
+        "name": "v0.1.0",
+        "body": "## Foo v0.1.0\n\n\n**Merged pull requests:**\n- Before the first version (#1) (@alice)",
+        "target_commitish": "main",
+        "make_latest": "true"
+      },
+      "status": 201
+    }
+  ],
+  "reports": [],
+  "tokens": {
+    "JuliaRegistries/General": [
+      "gh-token"
+    ],
+    "Owner/Foo.jl": [
+      "gh-token"
+    ]
+  },
+  "reads": 18
+}

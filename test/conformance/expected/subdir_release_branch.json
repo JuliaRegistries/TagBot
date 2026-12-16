@@ -1,0 +1,64 @@
+{
+  "exit": 0,
+  "log": [
+    "Found 1 total versions in registry",
+    "Did not find registry PR",
+    "Version check complete: 1 new versions found (checked 1 total versions in N.NNs)",
+    "Version v0.3.0 has the most recent commit, will be marked as latest",
+    "Processing version v0.3.0 (2afbdd1eb54f4ad2cc45481a115503377c04ead3)",
+    "Release branch can be fast-forwarded",
+    "Generating changelog for version Foo-v0.3.0 (2afbdd1eb54f4ad2cc45481a115503377c04ead3)",
+    "::warning ::No registry pull request was found for this version",
+    "Creating GitHub release Foo-v0.3.0 at 2afbdd1eb54f4ad2cc45481a115503377c04ead3",
+    "GitHub release Foo-v0.3.0 created successfully",
+    "Successfully released v0.3.0",
+    "Successfully released versions: v0.3.0"
+  ],
+  "repos": {
+    "Owner/Foo.jl": {
+      "refs/heads/main": "2afbdd1eb54f4ad2cc45481a115503377c04ead3",
+      "refs/tags/Foo-v0.1.0": {
+        "commit": "62d993e2f2908e255d1fabed50e5271f1acaa3e1",
+        "tagger": "Author <author@example.com> 1704067200 +0000",
+        "message": "Foo-v0.1.0\n",
+        "signed": false
+      },
+      "refs/tags/Foo-v0.3.0": {
+        "commit": "2afbdd1eb54f4ad2cc45481a115503377c04ead3",
+        "tagger": "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> 1717200000 +0000",
+        "message": "x\n",
+        "signed": false
+      }
+    },
+    "JuliaRegistries/General": {
+      "refs/heads/main": "189c9d3c76d1c550de6fd6f4b722b3d44221c3e6"
+    }
+  },
+  "writes": [
+    {
+      "method": "POST",
+      "path": "/repos/Owner/Foo.jl/releases",
+      "body": {
+        "tag_name": "Foo-v0.3.0",
+        "draft": false,
+        "prerelease": false,
+        "generate_release_notes": false,
+        "name": "Foo-v0.3.0",
+        "body": "x",
+        "target_commitish": "main",
+        "make_latest": "true"
+      },
+      "status": 201
+    }
+  ],
+  "reports": [],
+  "tokens": {
+    "JuliaRegistries/General": [
+      "gh-token"
+    ],
+    "Owner/Foo.jl": [
+      "gh-token"
+    ]
+  },
+  "reads": 23
+}

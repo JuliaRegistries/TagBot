@@ -1,0 +1,45 @@
+{
+  "exit": 0,
+  "log": [],
+  "repos": {
+    "Owner/Foo.jl": {
+      "refs/heads/main": "d91cece48e199c6127178788fb60d4f93a329ded",
+      "refs/tags/Foo-v0.1.0": {
+        "commit": "62d993e2f2908e255d1fabed50e5271f1acaa3e1",
+        "tagger": "Author <author@example.com> 1704067200 +0000",
+        "message": "Foo-v0.1.0\n",
+        "signed": false
+      }
+    },
+    "JuliaRegistries/General": {
+      "refs/heads/main": "a6b518aac7777fc6cfcab861ad8301a4827ff701"
+    }
+  },
+  "writes": [
+    {
+      "method": "POST",
+      "path": "/repos/Owner/Foo.jl/releases",
+      "body": {
+        "tag_name": "Foo-v0.2.0",
+        "draft": true,
+        "prerelease": false,
+        "generate_release_notes": false,
+        "name": "Foo-v0.2.0",
+        "body": "## Foo Foo-v0.2.0\n\n[Diff since Foo-v0.1.0](https://github.test/Owner/Foo.jl/compare/Foo-v0.1.0...Foo-v0.2.0)\n\n\n**Merged pull requests:**\n- Touches (#1) (@alice)",
+        "target_commitish": "e54ce74569401bf323a560fda95dc35b16df4a8b",
+        "make_latest": "true"
+      },
+      "status": 201
+    }
+  ],
+  "reports": [],
+  "tokens": {
+    "JuliaRegistries/General": [
+      "gh-token"
+    ],
+    "Owner/Foo.jl": [
+      "gh-token"
+    ]
+  },
+  "reads": 22
+}

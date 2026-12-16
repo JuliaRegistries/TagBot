@@ -1,0 +1,83 @@
+{
+  "exit": 1,
+  "log": [
+    "Found 2 total versions in registry",
+    "Version check complete: 2 new versions found (checked 2 total versions in N.NNs)",
+    "Version v0.3.0 has the most recent commit, will be marked as latest",
+    "Processing version v0.2.0 (cae08be1c9d5ee0d402b17800df66925437116af)",
+    "Version v0.2.0 will not be marked as latest release",
+    "Generating changelog for version v0.2.0 (cae08be1c9d5ee0d402b17800df66925437116af)",
+    "::warning ::No registry pull request was found for this version",
+    "Creating GitHub release v0.2.0 at cae08be1c9d5ee0d402b17800df66925437116af",
+    "GitHub release v0.2.0 created successfully",
+    "Successfully released v0.2.0",
+    "Processing version v0.3.0 (de11f28e650ee8376c84746550d5087743528a67)",
+    "Generating changelog for version v0.3.0 (de11f28e650ee8376c84746550d5087743528a67)",
+    "::error ::stderr: error: no such commit de11f28e650ee8376c84746550d5087743528a67",
+    "::error ::stderr: fatal: bad object type.",
+    "::error ::Failed to process version v0.3.0: Git command 'git -C ROOT/tmp/tagbot_repo_X tag -m x v0.3.0 de11f28e650ee8376c84746550d5087743528a67' failed: fatal: bad object type.",
+    "Successfully released versions: v0.2.0",
+    "::error ::Failed to release versions: v0.3.0",
+    "Created issue for manual intervention: https://github.test/Owner/Foo.jl/issues/99"
+  ],
+  "repos": {
+    "Owner/Foo.jl": {
+      "refs/heads/main": "cae08be1c9d5ee0d402b17800df66925437116af",
+      "refs/pull/1/head": "de11f28e650ee8376c84746550d5087743528a67",
+      "refs/tags/v0.1.0": {
+        "commit": "f5957b635597e53c55c1a87296fb408765e8ad27",
+        "tagger": "Author <author@example.com> 1704110400 +0000",
+        "message": "v0.1.0\n",
+        "signed": false
+      },
+      "refs/tags/v0.2.0": {
+        "commit": "cae08be1c9d5ee0d402b17800df66925437116af",
+        "tagger": "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> 1717200000 +0000",
+        "message": "x\n",
+        "signed": false
+      }
+    },
+    "JuliaRegistries/General": {
+      "refs/heads/main": "a6ef9017ac569176218e91ee244ba46b083bef9b"
+    }
+  },
+  "writes": [
+    {
+      "method": "POST",
+      "path": "/repos/Owner/Foo.jl/releases",
+      "body": {
+        "tag_name": "v0.2.0",
+        "draft": false,
+        "prerelease": false,
+        "generate_release_notes": false,
+        "name": "v0.2.0",
+        "body": "x",
+        "target_commitish": "main",
+        "make_latest": "false"
+      },
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/repos/Owner/Foo.jl/issues",
+      "body": {
+        "title": "TagBot: Manual intervention needed for releases",
+        "body": "TagBot could not automatically create releases for the following versions.\n\n**Likely cause(s):**\n- A network or API error occurred\n- The commits modify workflow files, which `GITHUB_TOKEN` cannot push\n\n## Versions needing manual release\n\n- [ ] `v0.3.0` at commit `de11f28e`\n\n## How to fix\n\nRun these commands locally:\n\n```bash\ngit tag -a v0.3.0 de11f28e650ee8376c84746550d5087743528a67 -m 'v0.3.0' && git push origin v0.3.0 && gh release create v0.3.0 --target de11f28e650ee8376c84746550d5087743528a67 --generate-notes\n```\n\nOr create releases manually via the GitHub UI.\n\n## Prevent this in the future\n\n- See [TagBot troubleshooting](https://github.com/JuliaRegistries/TagBot#commits-that-modify-workflow-files) for details\n\n---\n*This issue was automatically created by TagBot. ([Run logs](https://github.test/Owner/Foo.jl/actions/runs/1234))*\n",
+        "labels": [
+          "tagbot-manual"
+        ]
+      },
+      "status": 201
+    }
+  ],
+  "reports": [],
+  "tokens": {
+    "JuliaRegistries/General": [
+      "gh-token"
+    ],
+    "Owner/Foo.jl": [
+      "gh-token"
+    ]
+  },
+  "reads": 25
+}

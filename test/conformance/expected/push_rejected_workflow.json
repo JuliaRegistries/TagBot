@@ -1,0 +1,54 @@
+{
+  "exit": 1,
+  "log": [
+    "Found 2 total versions in registry",
+    "Version check complete: 1 new versions found (checked 2 total versions in N.NNs)",
+    "Version v0.2.0 has the most recent commit, will be marked as latest",
+    "Processing version v0.2.0 (cae08be1c9d5ee0d402b17800df66925437116af)",
+    "Generating changelog for version v0.2.0 (cae08be1c9d5ee0d402b17800df66925437116af)",
+    "::warning ::No registry pull request was found for this version",
+    "::error ::stderr: remote: refusing to allow a GitHub App to create or update workflow `.github/workflows/CI.yml` without `workflows` permission        %0ATo file://ROOT/remotes/Owner/Foo.jl%0A ! [remote rejected] v0.2.0 -> v0.2.0 (pre-receive hook declined)%0Aerror: failed to push some refs to 'file://ROOT/remotes/Owner/Foo.jl'",
+    "::error ::Failed to push tag v0.2.0. If this is due to workflow file changes in the tagged commit, use an SSH deploy key (see README) or manually run: git tag -a v0.2.0 cae08be1c9d5ee0d402b17800df66925437116af -m 'v0.2.0' && git push origin v0.2.0",
+    "::error ::Failed to process version v0.2.0: Git command 'git -C ROOT/tmp/tagbot_repo_X push origin v0.2.0' failed: remote: refusing to allow a GitHub App to create or update workflow `.github/workflows/CI.yml` without `workflows` permission        %0ATo file://ROOT/remotes/Owner/Foo.jl%0A ! [remote rejected] v0.2.0 -> v0.2.0 (pre-receive hook declined)%0Aerror: failed to push some refs to 'file://ROOT/remotes/Owner/Foo.jl' (provide workflow scope or avoid workflow changes)",
+    "::error ::Failed to release versions: v0.2.0",
+    "Created issue for manual intervention: https://github.test/Owner/Foo.jl/issues/99"
+  ],
+  "repos": {
+    "Owner/Foo.jl": {
+      "refs/heads/main": "cae08be1c9d5ee0d402b17800df66925437116af",
+      "refs/tags/v0.1.0": {
+        "commit": "f5957b635597e53c55c1a87296fb408765e8ad27",
+        "tagger": "Author <author@example.com> 1704110400 +0000",
+        "message": "v0.1.0\n",
+        "signed": false
+      }
+    },
+    "JuliaRegistries/General": {
+      "refs/heads/main": "1fca350c6ff06d58a61bac7177a60bd68d60f789"
+    }
+  },
+  "writes": [
+    {
+      "method": "POST",
+      "path": "/repos/Owner/Foo.jl/issues",
+      "body": {
+        "title": "TagBot: Manual intervention needed for releases",
+        "body": "TagBot could not automatically create releases for the following versions.\n\n**Likely cause(s):**\n- A network or API error occurred\n- The commits modify workflow files, which `GITHUB_TOKEN` cannot push\n\n## Versions needing manual release\n\n- [ ] `v0.2.0` at commit `cae08be1`\n\n## How to fix\n\nRun these commands locally:\n\n```bash\ngit tag -a v0.2.0 cae08be1c9d5ee0d402b17800df66925437116af -m 'v0.2.0' && git push origin v0.2.0 && gh release create v0.2.0 --target cae08be1c9d5ee0d402b17800df66925437116af --generate-notes\n```\n\nOr create releases manually via the GitHub UI.\n\n## Prevent this in the future\n\n- See [TagBot troubleshooting](https://github.com/JuliaRegistries/TagBot#commits-that-modify-workflow-files) for details\n\n---\n*This issue was automatically created by TagBot. ([Run logs](https://github.test/Owner/Foo.jl/actions/runs/1234))*\n",
+        "labels": [
+          "tagbot-manual"
+        ]
+      },
+      "status": 201
+    }
+  ],
+  "reports": [],
+  "tokens": {
+    "JuliaRegistries/General": [
+      "gh-token"
+    ],
+    "Owner/Foo.jl": [
+      "gh-token"
+    ]
+  },
+  "reads": 18
+}

@@ -1,0 +1,118 @@
+{
+  "exit": 0,
+  "log": [
+    "Found 4 total versions in registry",
+    "Version check complete: 3 new versions found (checked 4 total versions in N.NNs)",
+    "Version v0.4.0 has the most recent commit, will be marked as latest",
+    "Processing version v0.1.0 (f5957b635597e53c55c1a87296fb408765e8ad27)",
+    "Version v0.1.0 will not be marked as latest release",
+    "Generating changelog for version v0.1.0 (f5957b635597e53c55c1a87296fb408765e8ad27)",
+    "::warning ::No registry pull request was found for this version",
+    "Creating GitHub release v0.1.0 at f5957b635597e53c55c1a87296fb408765e8ad27",
+    "GitHub release v0.1.0 created successfully",
+    "Successfully released v0.1.0",
+    "Processing version v0.3.0 (49ddc25920ae39b0cb8943dc90ff401e89401d9c)",
+    "Version v0.3.0 will not be marked as latest release",
+    "Generating changelog for version v0.3.0 (49ddc25920ae39b0cb8943dc90ff401e89401d9c)",
+    "::warning ::No registry pull request was found for this version",
+    "Creating GitHub release v0.3.0 at 49ddc25920ae39b0cb8943dc90ff401e89401d9c",
+    "GitHub release v0.3.0 created successfully",
+    "Successfully released v0.3.0",
+    "Processing version v0.4.0 (655e1b8a46b742a612f1de7d07a5517f36cf22ef)",
+    "Generating changelog for version v0.4.0 (655e1b8a46b742a612f1de7d07a5517f36cf22ef)",
+    "::warning ::No registry pull request was found for this version",
+    "Creating GitHub release v0.4.0 at 655e1b8a46b742a612f1de7d07a5517f36cf22ef",
+    "GitHub release v0.4.0 created successfully",
+    "Successfully released v0.4.0",
+    "Successfully released versions: v0.1.0, v0.3.0, v0.4.0"
+  ],
+  "repos": {
+    "Owner/Foo.jl": {
+      "refs/heads/main": "655e1b8a46b742a612f1de7d07a5517f36cf22ef",
+      "refs/tags/v0.1.0": {
+        "commit": "f5957b635597e53c55c1a87296fb408765e8ad27",
+        "tagger": "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> 1717200000 +0000",
+        "message": "**Merged pull requests:**\n- Before the first version (#1) (@alice)\n",
+        "signed": false
+      },
+      "refs/tags/v0.2.0": {
+        "commit": "cae08be1c9d5ee0d402b17800df66925437116af",
+        "tagger": "Author <author@example.com> 1706788800 +0000",
+        "message": "v0.2.0\n",
+        "signed": false
+      },
+      "refs/tags/v0.3.0": {
+        "commit": "49ddc25920ae39b0cb8943dc90ff401e89401d9c",
+        "tagger": "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> 1717200000 +0000",
+        "message": "[Diff since v0.2.0](https://github.test/Owner/Foo.jl/compare/v0.2.0...v0.3.0)\n\n**Merged pull requests:**\n- Just after the commit (#6) (@carol)\n- Too late (#7) (@alice)\n",
+        "signed": false
+      },
+      "refs/tags/v0.4.0": {
+        "commit": "655e1b8a46b742a612f1de7d07a5517f36cf22ef",
+        "tagger": "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> 1717200000 +0000",
+        "message": "[Diff since v0.3.0](https://github.test/Owner/Foo.jl/compare/v0.3.0...v0.4.0)\n\n**Closed issues:**\n- Later (#23)\n",
+        "signed": false
+      }
+    },
+    "JuliaRegistries/General": {
+      "refs/heads/main": "87915771603d31826148c9c3c8db6fe234aff488"
+    }
+  },
+  "writes": [
+    {
+      "method": "POST",
+      "path": "/repos/Owner/Foo.jl/releases",
+      "body": {
+        "tag_name": "v0.1.0",
+        "draft": false,
+        "prerelease": false,
+        "generate_release_notes": false,
+        "name": "v0.1.0",
+        "body": "## Foo v0.1.0\n\n\n**Merged pull requests:**\n- Before the first version (#1) (@alice)",
+        "target_commitish": "f5957b635597e53c55c1a87296fb408765e8ad27",
+        "make_latest": "false"
+      },
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/repos/Owner/Foo.jl/releases",
+      "body": {
+        "tag_name": "v0.3.0",
+        "draft": false,
+        "prerelease": false,
+        "generate_release_notes": false,
+        "name": "v0.3.0",
+        "body": "## Foo v0.3.0\n\n[Diff since v0.2.0](https://github.test/Owner/Foo.jl/compare/v0.2.0...v0.3.0)\n\n\n**Merged pull requests:**\n- Just after the commit (#6) (@carol)\n- Too late (#7) (@alice)",
+        "target_commitish": "49ddc25920ae39b0cb8943dc90ff401e89401d9c",
+        "make_latest": "false"
+      },
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/repos/Owner/Foo.jl/releases",
+      "body": {
+        "tag_name": "v0.4.0",
+        "draft": false,
+        "prerelease": false,
+        "generate_release_notes": false,
+        "name": "v0.4.0",
+        "body": "## Foo v0.4.0\n\n[Diff since v0.3.0](https://github.test/Owner/Foo.jl/compare/v0.3.0...v0.4.0)\n\n\n\n**Closed issues:**\n- Later (#23)",
+        "target_commitish": "main",
+        "make_latest": "true"
+      },
+      "status": 201
+    }
+  ],
+  "reports": [],
+  "tokens": {
+    "JuliaRegistries/General": [
+      "gh-token"
+    ],
+    "Owner/Foo.jl": [
+      "gh-token"
+    ]
+  },
+  "reads": 36
+}

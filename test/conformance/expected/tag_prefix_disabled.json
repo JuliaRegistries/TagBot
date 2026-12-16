@@ -1,0 +1,92 @@
+{
+  "exit": 0,
+  "log": [
+    "Found 2 total versions in registry",
+    "Did not find registry PR",
+    "Did not find registry PR",
+    "Version check complete: 2 new versions found (checked 2 total versions in N.NNs)",
+    "Version v0.2.0 has the most recent commit, will be marked as latest",
+    "Processing version v0.1.0 (62d993e2f2908e255d1fabed50e5271f1acaa3e1)",
+    "Version v0.1.0 will not be marked as latest release",
+    "Generating changelog for version v0.1.0 (62d993e2f2908e255d1fabed50e5271f1acaa3e1)",
+    "::warning ::No registry pull request was found for this version",
+    "Creating GitHub release v0.1.0 at 62d993e2f2908e255d1fabed50e5271f1acaa3e1",
+    "GitHub release v0.1.0 created successfully",
+    "Successfully released v0.1.0",
+    "Processing version v0.2.0 (e54ce74569401bf323a560fda95dc35b16df4a8b)",
+    "Generating changelog for version v0.2.0 (e54ce74569401bf323a560fda95dc35b16df4a8b)",
+    "::warning ::No registry pull request was found for this version",
+    "Creating GitHub release v0.2.0 at e54ce74569401bf323a560fda95dc35b16df4a8b",
+    "GitHub release v0.2.0 created successfully",
+    "Successfully released v0.2.0",
+    "Successfully released versions: v0.1.0, v0.2.0"
+  ],
+  "repos": {
+    "Owner/Foo.jl": {
+      "refs/heads/main": "d91cece48e199c6127178788fb60d4f93a329ded",
+      "refs/tags/Foo-v0.1.0": {
+        "commit": "62d993e2f2908e255d1fabed50e5271f1acaa3e1",
+        "tagger": "Author <author@example.com> 1704067200 +0000",
+        "message": "Foo-v0.1.0\n",
+        "signed": false
+      },
+      "refs/tags/v0.1.0": {
+        "commit": "62d993e2f2908e255d1fabed50e5271f1acaa3e1",
+        "tagger": "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> 1717200000 +0000",
+        "message": "",
+        "signed": false
+      },
+      "refs/tags/v0.2.0": {
+        "commit": "e54ce74569401bf323a560fda95dc35b16df4a8b",
+        "tagger": "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> 1717200000 +0000",
+        "message": "[Diff since v0.1.0](https://github.test/Owner/Foo.jl/compare/v0.1.0...v0.2.0)\n\n**Merged pull requests:**\n- Touches (#1) (@alice)\n",
+        "signed": false
+      }
+    },
+    "JuliaRegistries/General": {
+      "refs/heads/main": "a6b518aac7777fc6cfcab861ad8301a4827ff701"
+    }
+  },
+  "writes": [
+    {
+      "method": "POST",
+      "path": "/repos/Owner/Foo.jl/releases",
+      "body": {
+        "tag_name": "v0.1.0",
+        "draft": false,
+        "prerelease": false,
+        "generate_release_notes": false,
+        "name": "v0.1.0",
+        "body": "## Foo v0.1.0",
+        "target_commitish": "62d993e2f2908e255d1fabed50e5271f1acaa3e1",
+        "make_latest": "false"
+      },
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/repos/Owner/Foo.jl/releases",
+      "body": {
+        "tag_name": "v0.2.0",
+        "draft": false,
+        "prerelease": false,
+        "generate_release_notes": false,
+        "name": "v0.2.0",
+        "body": "## Foo v0.2.0\n\n[Diff since v0.1.0](https://github.test/Owner/Foo.jl/compare/v0.1.0...v0.2.0)\n\n\n**Merged pull requests:**\n- Touches (#1) (@alice)",
+        "target_commitish": "e54ce74569401bf323a560fda95dc35b16df4a8b",
+        "make_latest": "true"
+      },
+      "status": 201
+    }
+  ],
+  "reports": [],
+  "tokens": {
+    "JuliaRegistries/General": [
+      "gh-token"
+    ],
+    "Owner/Foo.jl": [
+      "gh-token"
+    ]
+  },
+  "reads": 27
+}

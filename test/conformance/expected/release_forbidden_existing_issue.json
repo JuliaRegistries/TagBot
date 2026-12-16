@@ -1,0 +1,72 @@
+{
+  "exit": 1,
+  "log": [
+    "Found 2 total versions in registry",
+    "Version check complete: 1 new versions found (checked 2 total versions in N.NNs)",
+    "Version v0.2.0 has the most recent commit, will be marked as latest",
+    "Processing version v0.2.0 (cae08be1c9d5ee0d402b17800df66925437116af)",
+    "Generating changelog for version v0.2.0 (cae08be1c9d5ee0d402b17800df66925437116af)",
+    "::warning ::No registry pull request was found for this version",
+    "Creating GitHub release v0.2.0 at cae08be1c9d5ee0d402b17800df66925437116af",
+    "::error ::Release creation blocked: token lacks required permissions. Use a PAT with contents:write (and workflows if tagging workflow changes).",
+    "::error ::Failed to process version v0.2.0: Resource not accessible by integration: 403 {\"message\": \"Resource not accessible by integration\"}",
+    "::warning ::GitHub returned 403 Resource not accessible by integration; skipping internal error reporting for this known permissions scenario.",
+    "::error ::Failed to release versions: v0.2.0",
+    "Updated existing manual intervention issue: https://github.test/Owner/Foo.jl/issues/7"
+  ],
+  "repos": {
+    "Owner/Foo.jl": {
+      "refs/heads/main": "cae08be1c9d5ee0d402b17800df66925437116af",
+      "refs/tags/v0.1.0": {
+        "commit": "f5957b635597e53c55c1a87296fb408765e8ad27",
+        "tagger": "Author <author@example.com> 1704110400 +0000",
+        "message": "v0.1.0\n",
+        "signed": false
+      },
+      "refs/tags/v0.2.0": {
+        "commit": "cae08be1c9d5ee0d402b17800df66925437116af",
+        "tagger": "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> 1717200000 +0000",
+        "message": "x\n",
+        "signed": false
+      }
+    },
+    "JuliaRegistries/General": {
+      "refs/heads/main": "1fca350c6ff06d58a61bac7177a60bd68d60f789"
+    }
+  },
+  "writes": [
+    {
+      "method": "POST",
+      "path": "/repos/Owner/Foo.jl/releases",
+      "body": {
+        "tag_name": "v0.2.0",
+        "draft": false,
+        "prerelease": false,
+        "generate_release_notes": false,
+        "name": "v0.2.0",
+        "body": "x",
+        "target_commitish": "main",
+        "make_latest": "true"
+      },
+      "status": 403
+    },
+    {
+      "method": "PATCH",
+      "path": "/repos/Owner/Foo.jl/issues/7",
+      "body": {
+        "body": "TagBot could not automatically create releases for the following versions.\n\n**Likely cause(s):**\n- The `GITHUB_TOKEN` lacks `contents: write` permission to push tags\n\n## Versions needing manual release\n\n- [ ] `v0.2.0` at commit `cae08be1`\n\n## How to fix\n\nRun these commands locally:\n\n```bash\ngh release create v0.2.0 --generate-notes\n```\n\nOr create releases manually via the GitHub UI.\n\n## Prevent this in the future\n\n- Add `permissions: contents: write` to your TagBot workflow, or use a PAT/deploy key\n\n---\n*This issue was automatically created by TagBot. ([Run logs](https://github.test/Owner/Foo.jl/actions/runs/1234))*\n"
+      },
+      "status": 200
+    }
+  ],
+  "reports": [],
+  "tokens": {
+    "JuliaRegistries/General": [
+      "gh-token"
+    ],
+    "Owner/Foo.jl": [
+      "gh-token"
+    ]
+  },
+  "reads": 19
+}

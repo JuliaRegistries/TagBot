@@ -1,0 +1,4 @@
+#!/bin/sh
+# Keep the output, to be able to stop the agent after the test.
+PATH=${PATH#*:}
+ssh-agent "$@" | tee -a "$TAGBOT_TEST_ROOT/agents"

@@ -1,0 +1,60 @@
+{
+  "exit": 1,
+  "log": [
+    "Found 2 total versions in registry",
+    "Version check complete: 1 new versions found (checked 2 total versions in N.NNs)",
+    "::warning ::SSH key does not appear to be a valid private key. Expected a key starting with '-----BEGIN ... PRIVATE KEY-----'. Make sure you're using the private key, not the public key.",
+    "::warning ::SSH key authentication failed: Permission denied. Verify the deploy key is added to the repository and has write access.",
+    "Version v0.2.0 has the most recent commit, will be marked as latest",
+    "Processing version v0.2.0 (cae08be1c9d5ee0d402b17800df66925437116af)",
+    "Generating changelog for version v0.2.0 (cae08be1c9d5ee0d402b17800df66925437116af)",
+    "::warning ::No registry pull request was found for this version",
+    "::error ::stderr: git@github.com: Permission denied (publickey).%0Afatal: Could not read from remote repository.%0A%0APlease make sure you have the correct access rights%0Aand the repository exists.",
+    "::error ::stderr: git@github.com: Permission denied (publickey).%0Afatal: Could not read from remote repository.%0A%0APlease make sure you have the correct access rights%0Aand the repository exists.",
+    "::error ::Failed to push tag v0.2.0. If this is due to workflow file changes in the tagged commit, use an SSH deploy key (see README) or manually run: git tag -a v0.2.0 cae08be1c9d5ee0d402b17800df66925437116af -m 'v0.2.0' && git push origin v0.2.0",
+    "::error ::Failed to process version v0.2.0: Git command 'git -C ROOT/tmp/tagbot_repo_X push origin v0.2.0' failed: git@github.com: Permission denied (publickey).%0Afatal: Could not read from remote repository.%0A%0APlease make sure you have the correct access rights%0Aand the repository exists. (configure SSH deploy key or switch to https with PAT)",
+    "::error ::Failed to release versions: v0.2.0",
+    "Created issue for manual intervention: https://github.test/Owner/Foo.jl/issues/99"
+  ],
+  "repos": {
+    "Owner/Foo.jl": {
+      "refs/heads/main": "cae08be1c9d5ee0d402b17800df66925437116af",
+      "refs/tags/v0.1.0": {
+        "commit": "f5957b635597e53c55c1a87296fb408765e8ad27",
+        "tagger": "Author <author@example.com> 1704110400 +0000",
+        "message": "v0.1.0\n",
+        "signed": false
+      }
+    },
+    "JuliaRegistries/General": {
+      "refs/heads/main": "1fca350c6ff06d58a61bac7177a60bd68d60f789"
+    }
+  },
+  "writes": [
+    {
+      "method": "POST",
+      "path": "/repos/Owner/Foo.jl/issues",
+      "body": {
+        "title": "TagBot: Manual intervention needed for releases",
+        "body": "TagBot could not automatically create releases for the following versions.\n\n**Likely cause(s):**\n- The SSH deploy key is not configured or not added to this repository's deploy keys (Settings → Deploy keys)\n\n## Versions needing manual release\n\n- [ ] `v0.2.0` at commit `cae08be1`\n\n## How to fix\n\nRun these commands locally:\n\n```bash\ngit tag -a v0.2.0 cae08be1c9d5ee0d402b17800df66925437116af -m 'v0.2.0' && git push origin v0.2.0 && gh release create v0.2.0 --target cae08be1c9d5ee0d402b17800df66925437116af --generate-notes\n```\n\nOr create releases manually via the GitHub UI.\n\n## Prevent this in the future\n\n- Add the TagBot public key to this repository's deploy keys — see [SSH deploy key setup](https://github.com/JuliaRegistries/TagBot#ssh-deploy-key)\n\n---\n*This issue was automatically created by TagBot. ([Run logs](https://github.test/Owner/Foo.jl/actions/runs/1234))*\n",
+        "labels": [
+          "tagbot-manual"
+        ]
+      },
+      "status": 201
+    }
+  ],
+  "reports": [],
+  "tokens": {
+    "JuliaRegistries/General": [
+      "gh-token"
+    ],
+    "Owner/Foo.jl": [
+      "gh-token"
+    ]
+  },
+  "ssh": [
+    "key"
+  ],
+  "reads": 18
+}
