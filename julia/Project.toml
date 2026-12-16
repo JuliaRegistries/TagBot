@@ -5,12 +5,17 @@ version = "1.26.3"
 [deps]
 Dates = "ade2ca70-3891-5945-98fb-dc099432e06a"
 JSON = "682c06a0-de6a-54ab-a142-c8b1cf79cde6"
+JinjaTemplates = "11926135-2b08-40a1-867f-d470cb8f2c91"
 LibCURL = "b27032c2-a3e7-50c8-80cd-2d36dbcbfd21"
 SHA = "ea8e919c-243c-51af-8825-aaa63cd721ce"
 TOML = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
 
+[sources]
+JinjaTemplates = {url = "https://github.com/IanButterworth/JinjaTemplates.jl", rev = "1f0987b5b9c1b56447498244eda91c58eb78e20f"}
+
 [compat]
 JSON = "1.13"
+JinjaTemplates = "0.1"
 LibCURL = "1"
 julia = "1.13"
 

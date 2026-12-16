@@ -2,7 +2,7 @@
 
 julia_version = "1.13.5"
 manifest_format = "2.1"
-project_hash = "57fae7690cadfcd91876913e5c9b9ac77e5e09c4"
+project_hash = "035a2eb796609cf1c1649c2014dde311e849e915"
 
 [[deps.Artifacts]]
 uuid = "56f22d72-fd6d-98f1-02f0-08ddc0907c33"
@@ -32,6 +32,13 @@ version = "1.13.4"
     [deps.JSON.weakdeps]
     ArrowTypes = "31f734f8-188a-4ce0-8406-c8a06bd891cd"
     Serialization = "9e88b42a-f829-5b0c-bbe9-9e923198166b"
+
+[[deps.JinjaTemplates]]
+git-tree-sha1 = "98ddd088886504a91bfb98d40a81b5dd002c1ecd"
+repo-rev = "1f0987b5b9c1b56447498244eda91c58eb78e20f"
+repo-url = "https://github.com/IanButterworth/JinjaTemplates.jl"
+uuid = "11926135-2b08-40a1-867f-d470cb8f2c91"
+version = "0.1.0"
 
 [[deps.LibCURL]]
 deps = ["LibCURL_jll", "MozillaCACerts_jll"]
@@ -129,9 +136,9 @@ uuid = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
 version = "1.0.3"
 
 [[deps.TagBot]]
-deps = ["Dates", "JSON", "LibCURL", "SHA", "TOML"]
+deps = ["Dates", "JSON", "JinjaTemplates", "LibCURL", "SHA", "TOML"]
 path = "."
-uuid = "6f5c9b1a-6f0e-4d4c-9d8e-5a6b1c0e7f21"
+uuid = "5bbd4eb9-893e-4f58-9b62-ceb8f225c49e"
 version = "1.26.3"
 
 [[deps.UUIDs]]

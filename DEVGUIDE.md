@@ -47,14 +47,12 @@ julia/
 │   ├── release.jl        # Creates releases, merges release branches
 │   ├── changelog.jl      # Data for changelog templates, GitHub's generated notes
 │   ├── conventional.jl   # Changelogs from conventional commits
-│   ├── template.jl       # Parser for templates
-│   ├── evaluate.jl       # Evaluation of templates
 │   ├── report.jl         # Error reports and issues for manual intervention
 │   ├── repo.jl           # Configuration, tags and other data of the repository
 │   ├── git.jl, keys.jl   # Git commands, SSH and GPG keys
 │   ├── host.jl, http.jl  # GitHub and GitLab APIs, requests with retries
 │   └── ...
-└── test/                 # Template tests
+└── test/                 # Tests of helper functions
 tagbot/
 ├── __init__.py           # LogFormatter, logger
 └── web/
@@ -70,7 +68,7 @@ test/
 
 - It is compiled with `juliac --trim`, see `Dockerfile`. The compiler rejects calls that it can't resolve, so values from JSON, TOML and templates are narrowed with `isa`. It doesn't report calls that always fail; [JET.jl](https://github.com/aviatesk/JET.jl) does.
 - TagBot used to be written in Python. `julia/python.sh` is the image's `python` command, so that `python -m tagbot.local` keeps working.
-- Changelog templates are Jinja templates. `template.jl` and `evaluate.jl` implement the parts of Jinja that are useful for them, and give a clear error for the others. `julia/test/record_templates.py` records what Jinja2 does with the test templates.
+- Changelog templates are Jinja templates. [JinjaTemplates.jl](https://github.com/IanButterworth/JinjaTemplates.jl) renders them, and gives a clear error for the features that it doesn't support.
 
 ---
 
@@ -285,7 +283,7 @@ make test-docker
 # Record new results after an intended change
 TAGBOT_RECORD=1 make test-docker
 
-# Test the templates
+# Test helper functions
 julia --project=julia -e 'using Pkg; Pkg.test()'
 ```
 

@@ -185,7 +185,7 @@ the run has failed, rather than that the next one may succeed.
 """
 function handle_error(r::Repo, @nospecialize(e::Any), trace::String)
     trace = sanitize(r, trace)
-    e isa Union{Abort,InvalidProject} && return false
+    e isa ExpectedError && return false
     if e isa NetworkError
         log_warning("TagBot encountered a likely transient HTTP exception")
         log_info(trace)

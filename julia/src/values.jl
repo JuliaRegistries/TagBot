@@ -37,27 +37,6 @@ function fixed(x::Float64, digits::Int)
     return string(sign, s[1:(end - digits)], ".", s[(end - digits + 1):end])
 end
 
-"Format a float as Python does."
-function float_string(x::Float64)
-    isnan(x) && return "nan"
-    isinf(x) && return x > 0 ? "inf" : "-inf"
-    isinteger(x) && abs(x) < 1e16 && return string(round(Int64, x), ".0")
-    s = string(x)
-    if 1e-4 <= abs(x) < 1e-3 || 1e6 <= abs(x) < 1e16
-        # Julia switches to exponents earlier than Python.
-        digits = 0
-        while digits < 20 && parse(Float64, fixed(x, digits)) != x
-            digits += 1
-        end
-        return fixed(x, digits)
-    end
-    m = match(r"^(-?)(\d)\.(\d+)e(-?)(\d+)$", s)
-    m === nothing && return s
-    mantissa = m[3] == "0" ? string(m[2]) : string(m[2], ".", m[3])
-    sign = m[4] == "-" ? "-" : "+"
-    return string(m[1], mantissa, "e", sign, lpad(string(m[5]), 2, '0'))
-end
-
 function write_json_string(io::IOBuffer, s::String)
     print(io, '"')
     for c in s
@@ -95,15 +74,15 @@ function write_json(io::IOBuffer, v::Any, indent::Int, level::Int)
         print(io, "\"(not needed)\"")
         return nothing
     end
-    v = resolve(v)
-    if v === nothing || v isa Undefined
+    v isa Lazy && (v = v.value)
+    if v === nothing
         print(io, "null")
     elseif v isa Bool
         print(io, v ? "true" : "false")
     elseif v isa Int64
         print(io, string(v))
     elseif v isa Float64
-        print(io, float_string(v))
+        print(io, string(v))
     elseif v isa String
         write_json_string(io, v)
     elseif v isa Vector{Any}
@@ -116,7 +95,7 @@ function write_json(io::IOBuffer, v::Any, indent::Int, level::Int)
         end
         newline(level)
         print(io, ']')
-    elseif v isa Obj
+    elseif v isa Union{Obj,Mapping}
         isempty(v) && return print(io, "{}")
         print(io, '{')
         first = true
