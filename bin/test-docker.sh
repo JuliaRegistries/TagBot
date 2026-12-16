@@ -2,10 +2,7 @@
 
 cd $(dirname "$0")/..
 
-[ "$1" = --no-build ] && shift || docker build --tag tagbot:test . || exit
-docker run --rm --mount type=bind,source=$(pwd),target=/repo \
-  --env TAGBOT_RECORD --env CI tagbot:test sh -c '
-    apt-get update -qq
-    apt-get install -qq openssl python3 python3-pytest python3-pytest-xdist python3-yaml
-    cd /repo
-    /usr/bin/python3 -m pytest --numprocesses auto test/conformance "$@"' sh "$@"
+[ "$1" = --no-build ] && shift || docker build --target test --tag tagbot:test . || exit
+docker run --rm --env TAGBOT_RECORD \
+  --mount type=bind,source=$(pwd)/test/conformance/expected,target=/repo/test/conformance/expected \
+  tagbot:test julia --project=/repo/test/conformance /repo/test/conformance/runtests.jl "$@"

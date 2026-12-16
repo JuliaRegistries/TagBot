@@ -1,0 +1,102 @@
+{
+  "exit": 1,
+  "log": [
+    "request-6 - GET /: 200",
+    "request-5 - GET /nope: 404",
+    "request-4 - GET /nope: 404",
+    "request-3 - GET /report: 405",
+    "request-2 - GET /report: 405",
+    "request-1 - POST /report: 400",
+    "request-0 - POST /report: 400"
+  ],
+  "reads": 0,
+  "reports": [],
+  "repos": {},
+  "tokens": {},
+  "writes": [
+    {
+      "body": {
+        "body": "<!DOCTYPE HTML>\n\n<html>\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Home | TagBot</title>\n  </head>\n\n  <body>\n    <p>TagBot X.Y.Z (01234567)</p>\n  </body>\n</html>\n",
+        "headers": {
+          "Content-Type": "text/html; charset=utf-8"
+        },
+        "statusCode": 200
+      },
+      "method": "POST",
+      "path": "/2018-06-01/runtime/invocation/request-6/response",
+      "status": 202
+    },
+    {
+      "body": {
+        "body": "<!DOCTYPE HTML>\n\n<html>\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Not Found | TagBot</title>\n  </head>\n\n  <body>\n    <p>Sorry, this page doesn't exist.</p>\n  </body>\n</html>\n",
+        "headers": {
+          "Content-Type": "text/html; charset=utf-8"
+        },
+        "statusCode": 404
+      },
+      "method": "POST",
+      "path": "/2018-06-01/runtime/invocation/request-5/response",
+      "status": 202
+    },
+    {
+      "body": {
+        "body": "{\"error\": \"Not found\"}",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "statusCode": 404
+      },
+      "method": "POST",
+      "path": "/2018-06-01/runtime/invocation/request-4/response",
+      "status": 202
+    },
+    {
+      "body": {
+        "body": "<!DOCTYPE HTML>\n\n<html>\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Method Not Allowed | TagBot</title>\n  </head>\n\n  <body>\n    <p>Sorry, this method is not allowed for this URL.</p>\n  </body>\n</html>\n",
+        "headers": {
+          "Content-Type": "text/html; charset=utf-8"
+        },
+        "statusCode": 405
+      },
+      "method": "POST",
+      "path": "/2018-06-01/runtime/invocation/request-3/response",
+      "status": 202
+    },
+    {
+      "body": {
+        "body": "{\"error\": \"Method not allowed\"}",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "statusCode": 405
+      },
+      "method": "POST",
+      "path": "/2018-06-01/runtime/invocation/request-2/response",
+      "status": 202
+    },
+    {
+      "body": {
+        "body": "{\"error\": \"Invalid report\"}",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "statusCode": 400
+      },
+      "method": "POST",
+      "path": "/2018-06-01/runtime/invocation/request-1/response",
+      "status": 202
+    },
+    {
+      "body": {
+        "body": "{\"error\": \"Invalid report\"}",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "statusCode": 400
+      },
+      "method": "POST",
+      "path": "/2018-06-01/runtime/invocation/request-0/response",
+      "status": 202
+    }
+  ]
+}

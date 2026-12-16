@@ -6,4 +6,4 @@ action.yml @IanButterworth
 Dockerfile @IanButterworth
 .github/ @IanButterworth
 serverless.yml @IanButterworth
-bin/publish.py @IanButterworth
+bin/publish.jl @IanButterworth

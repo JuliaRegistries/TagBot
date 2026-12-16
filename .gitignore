@@ -1,11 +1,2 @@
-.coverage
-.mypy_cache/
-.pytest_cache/
-.requirements/
 .aws-sam/
 packaged.yaml
-requirements.txt
-__pycache__/
-htmlcov/
-tagbot.egg-info/
-.venv/

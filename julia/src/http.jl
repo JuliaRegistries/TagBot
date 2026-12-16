@@ -28,9 +28,16 @@ const CONNECTION = Connection(C_NULL)
 first_env(names::String...) =
     (for n in names; v = get(ENV, n, ""); isempty(v) || return v; end; "")
 
-"Send one request, without retrying."
+# Missing from LibCURL.jl.
+const CURLOPT_AWS_SIGV4 = UInt32(10305)
+
+"""
+Send one request, without retrying. With an `aws_scope` like "region:service", it is signed
+with the credentials that AWS Lambda provides.
+"""
 function send(method::String, url::String, headers::Vector{String}, body::String;
-              ca_file::String="", verify::Bool=true)
+              ca_file::String="", verify::Bool=true, aws_scope::String="",
+              stall_timeout::Int=60)
     if CONNECTION.handle == C_NULL
         CONNECTION.handle = curl_easy_init()
     end
@@ -41,6 +48,14 @@ function send(method::String, url::String, headers::Vector{String}, body::String
     slist = Ptr{Cvoid}(C_NULL)
     for h in headers
         slist = curl_slist_append(slist, h)
+    end
+    if !isempty(aws_scope)
+        token = get(ENV, "AWS_SESSION_TOKEN", "")
+        isempty(token) || (slist = curl_slist_append(slist, "X-Amz-Security-Token: " * token))
+        credentials =
+            string(get(ENV, "AWS_ACCESS_KEY_ID", ""), ":", get(ENV, "AWS_SECRET_ACCESS_KEY", ""))
+        curl_easy_setopt(curl, CURLOPT_AWS_SIGV4, "aws:amz:" * aws_scope)
+        curl_easy_setopt(curl, CURLOPT_USERPWD, credentials)
     end
     status = Ref{Clong}(0)
     ca = ca_file
@@ -60,7 +75,7 @@ function send(method::String, url::String, headers::Vector{String}, body::String
         curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT, Clong(15))
         # Give up on stalled transfers, but not on long ones.
         curl_easy_setopt(curl, CURLOPT_LOW_SPEED_LIMIT, Clong(1))
-        curl_easy_setopt(curl, CURLOPT_LOW_SPEED_TIME, Clong(60))
+        curl_easy_setopt(curl, CURLOPT_LOW_SPEED_TIME, Clong(stall_timeout))
         curl_easy_setopt(curl, CURLOPT_NOSIGNAL, Clong(1))
         curl_easy_setopt(curl, CURLOPT_ACCEPT_ENCODING, "")
         curl_easy_setopt(curl, CURLOPT_ERRORBUFFER, pointer(error_text))
@@ -125,11 +140,12 @@ const MAX_ATTEMPTS = 11
 
 "Send a request, repeating it after server errors and when rate limited."
 function send_with_retries(method::String, url::String, headers::Vector{String},
-                           body::String; ca_file::String="", verify::Bool=true)
+                           body::String; ca_file::String="", verify::Bool=true,
+                           aws_scope::String="")
     attempt = 1
     while true
         r = try
-            send(method, url, headers, body; ca_file, verify)
+            send(method, url, headers, body; ca_file, verify, aws_scope)
         catch e
             e isa NetworkError || rethrow()
             attempt < MAX_ATTEMPTS || rethrow()

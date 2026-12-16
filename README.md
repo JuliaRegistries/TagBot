@@ -528,7 +528,7 @@ The simplest way to run TagBot manually is through Docker and the `tagbot.local`
 
 ```sh
 $ docker run --rm ghcr.io/juliaregistries/tagbot python -m tagbot.local --help
-Usage: __main__.py [OPTIONS]
+Usage: python -m tagbot.local [OPTIONS]
 
 Options:
   --repo TEXT        Repo to tag

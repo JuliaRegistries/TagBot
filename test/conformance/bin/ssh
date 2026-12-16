@@ -1,24 +1,25 @@
-#!/usr/bin/env python3
-"""Stand in for ssh: run Git's server side on the local repositories."""
-import os
-import subprocess
-import sys
+#!/bin/sh
+# Stand in for ssh: run Git's server side on the local repositories.
+interactive=
+key=
+while [ $# -gt 1 ]; do
+    [ "$1" = -T ] && interactive=1
+    [ "$1" = -i ] && key=$2
+    shift
+done
+[ "$1" = -T ] && interactive=1
 
-agent = subprocess.run(["ssh-add", "-l"], capture_output=True, text=True).stdout
-with open(os.path.join(os.environ["TAGBOT_TEST_ROOT"], "ssh.log"), "a") as f:
-    f.write("agent\n" if "SHA256" in agent else "key\n")
-if "SHA256" not in agent:
-    key = sys.argv[sys.argv.index("-i") + 1]
-    check = ["ssh-keygen", "-y", "-P", "", "-f", key]
-    if subprocess.run(check, capture_output=True).returncode != 0:
-        print("git@github.com: Permission denied (publickey).", file=sys.stderr)
-        sys.exit(255)
-if "-T" in sys.argv:
-    print("Hi! You've successfully authenticated.", file=sys.stderr)
-    sys.exit(1)
-sys.exit(
-    subprocess.run(
-        ["sh", "-c", sys.argv[-1]],
-        cwd=os.path.join(os.environ["TAGBOT_TEST_ROOT"], "remotes"),
-    ).returncode
-)
+if ssh-add -l 2>/dev/null | grep -q SHA256; then
+    echo agent >> "$TAGBOT_TEST_ROOT/ssh.log"
+else
+    echo key >> "$TAGBOT_TEST_ROOT/ssh.log"
+    if ! ssh-keygen -y -P "" -f "$key" > /dev/null 2>&1; then
+        echo "git@github.com: Permission denied (publickey)." >&2
+        exit 255
+    fi
+fi
+if [ -n "$interactive" ]; then
+    echo "Hi! You've successfully authenticated." >&2
+    exit 1
+fi
+cd "$TAGBOT_TEST_ROOT/remotes" && exec sh -c "$1"

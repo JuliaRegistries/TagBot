@@ -35,6 +35,7 @@ include("release.jl")
 include("report.jl")
 include("action.jl")
 include("local.jl")
+include("web.jl")
 
 function (@main)(args::Vector{String})
     # The container has always been usable as `python -m tagbot.action`, which its
@@ -46,6 +47,8 @@ function (@main)(args::Vector{String})
         return action_main()
     elseif args[1] == "local"
         return local_main(args[2:end])
+    elseif args[1] == "web"
+        return web_main()
     end
     println(Core.stderr, "usage: tagbot [local [options]]")
     return 2

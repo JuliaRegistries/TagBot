@@ -1,0 +1,54 @@
+{
+  "exit": 1,
+  "log": [
+    "Report: {",
+    "  \"image\": \"img\",",
+    "  \"repo\": \"Owner/Foo.jl\",",
+    "  \"run\": \"https://github.com/Owner/Foo.jl/actions/runs/123\",",
+    "  \"stacktrace\": \"Traceback:\\n  in foo\\nError: \\u00e9\"",
+    "}",
+    "<trace>"
+  ],
+  "reads": 2,
+  "reports": [],
+  "repos": {
+    "Owner/Reports": {}
+  },
+  "tokens": {
+    "Owner/Foo.jl": [
+      "reports-token"
+    ],
+    "Owner/Reports": [
+      "reports-token"
+    ]
+  },
+  "writes": [
+    {
+      "body": {
+        "Name": "/tagbot/github-token",
+        "WithDecryption": true
+      },
+      "method": "POST",
+      "path": "/",
+      "status": 200
+    },
+    {
+      "body": {
+        "body": "Repo: Owner/Foo.jl\nRun URL: https://github.com/Owner/Foo.jl/actions/runs/123\nImage ID: img\nStacktrace:\n```py\nTraceback:\n  in foo\nError: é\n```\n",
+        "title": "Automatic error report from Owner/Foo.jl"
+      },
+      "method": "POST",
+      "path": "/repos/Owner/Reports/issues",
+      "status": 403
+    },
+    {
+      "body": {
+        "errorMessage": "Resource not accessible by integration: 403 {\"message\": \"Resource not accessible by integration\"}",
+        "errorType": "Error"
+      },
+      "method": "POST",
+      "path": "/2018-06-01/runtime/invocation/request-0/error",
+      "status": 202
+    }
+  ]
+}

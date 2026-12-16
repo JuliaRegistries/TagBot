@@ -1,0 +1,61 @@
+{
+  "exit": 0,
+  "log": [
+    "Found 2 total versions in registry",
+    "Version check complete: 1 new versions found (checked 2 total versions in N.NNs)",
+    "Version v0.2.0 has the most recent commit, will be marked as latest",
+    "Processing version v0.2.0 (cae08be1c9d5ee0d402b17800df66925437116af)",
+    "Generating changelog for version v0.2.0 (cae08be1c9d5ee0d402b17800df66925437116af)",
+    "Creating GitHub release v0.2.0 at cae08be1c9d5ee0d402b17800df66925437116af",
+    "GitHub release v0.2.0 created successfully",
+    "Successfully released v0.2.0",
+    "Successfully released versions: v0.2.0"
+  ],
+  "reads": 13,
+  "reports": [],
+  "repos": {
+    "JuliaRegistries/General": {
+      "refs/heads/main": "1fca350c6ff06d58a61bac7177a60bd68d60f789"
+    },
+    "Owner/Foo.jl": {
+      "refs/heads/main": "cae08be1c9d5ee0d402b17800df66925437116af",
+      "refs/tags/v0.1.0": {
+        "commit": "f5957b635597e53c55c1a87296fb408765e8ad27",
+        "message": "v0.1.0\n",
+        "signed": false,
+        "tagger": "Author <author@example.com> 1704110400 +0000"
+      },
+      "refs/tags/v0.2.0": {
+        "commit": "cae08be1c9d5ee0d402b17800df66925437116af",
+        "message": "[Diff since v0.1.0](https://github.test/Owner/Foo.jl/compare/v0.1.0...v0.2.0)\n",
+        "signed": false,
+        "tagger": "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> 1717200000 +0000"
+      }
+    }
+  },
+  "tokens": {
+    "JuliaRegistries/General": [
+      "gh-token"
+    ],
+    "Owner/Foo.jl": [
+      "gh-token"
+    ]
+  },
+  "writes": [
+    {
+      "body": {
+        "body": "## Foo v0.2.0\n\n[Diff since v0.1.0](https://github.test/Owner/Foo.jl/compare/v0.1.0...v0.2.0)\n\n## Notes",
+        "draft": false,
+        "generate_release_notes": false,
+        "make_latest": "true",
+        "name": "v0.2.0",
+        "prerelease": false,
+        "tag_name": "v0.2.0",
+        "target_commitish": "main"
+      },
+      "method": "POST",
+      "path": "/repos/Owner/Foo.jl/releases",
+      "status": 201
+    }
+  ]
+}

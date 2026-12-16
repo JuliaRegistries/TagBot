@@ -23,3 +23,12 @@ end
     @test error isa TagBot.ExpectedError
     @test startswith(TagBot.describe(error), "The changelog template uses the 'include' tag")
 end
+
+@testset "version order" begin
+    # Of versions that are equal in Semantic Versioning, registries list lower builds first.
+    ordered = ["0.9.0", "1.0.0-rc.2", "1.0.0-rc.10", "1.0.0", "1.0.0+2", "1.0.0+10", "1.0.1"]
+    versions = [TagBot.parse_semver(v) for v in ordered]
+    for (i, a) in enumerate(versions), (j, b) in enumerate(versions)
+        @test TagBot.precedes(a, b) == (i < j)
+    end
+end

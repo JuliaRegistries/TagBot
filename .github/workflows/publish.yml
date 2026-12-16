@@ -20,9 +20,9 @@ jobs:
     if: github.event_name == 'workflow_dispatch'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: julia-actions/setup-julia@da908477b5db94c10ffce8cfea9f2b3b9d5db687 # v3.0.3
         with:
-          python-version: 3.12
+          version: '1.13'
       - name: Import GPG key
         run: |
           echo "$GPG_SIGNING_KEY" | gpg --batch --import
@@ -36,13 +36,13 @@ jobs:
           git config --global user.email "$GPG_EMAIL"
         env:
           GPG_SIGNING_KEY: ${{ secrets.GPG_SIGNING_KEY }}
-      - run: pip install poetry && poetry install --only main
-      - run: poetry run make publish
+      - run: make publish
         env:
+          BUMP: ${{ inputs.bump }}
           DOCKER_IMAGE: ghcr.io/juliaregistries/tagbot
           DOCKER_USERNAME: ${{ github.actor }}
           DOCKER_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SSH_KEY: ${{ secrets.SSH_KEY }}
       - name: Remove GPG key
         if: always()
