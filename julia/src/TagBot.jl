@@ -9,6 +9,8 @@ module TagBot
 
 using Dates
 using JSON: JSON
+using JinjaTemplates: JinjaTemplates, LazyValue, Mapping, Template, TemplateError,
+                      UnsupportedError, render_values
 using LibCURL
 using SHA: sha256
 using TOML: TOML
@@ -22,7 +24,6 @@ include("values.jl")
 include("process.jl")
 include("http.jl")
 include("host.jl")
-include("template.jl")
 include("semver.jl")
 include("git.jl")
 include("repo.jl")

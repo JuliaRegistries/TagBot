@@ -137,7 +137,7 @@ function action_main()
         repo = Repo(read_config(event))
         return run_action(repo, event)
     catch e
-        if e isa Union{Abort,InvalidProject}
+        if e isa ExpectedError
             log_error(describe(e))
             return 1
         elseif repo === nothing

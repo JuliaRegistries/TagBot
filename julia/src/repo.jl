@@ -92,7 +92,7 @@ function Repo(c::Config)
         uses_git = true
     end
     uses_template = c.release && c.changelog_format == "custom"
-    template = uses_template ? parse_template(c.changelog) : nothing
+    template = uses_template ? Template(c.changelog; trim_blocks=true) : nothing
     git = Git(hostname(url), c.repo, c.token, c.user, c.email)
     return Repo(
         c, url, hostname(url), RemoteRepo(host, c.repo, nothing), registry, git, template,

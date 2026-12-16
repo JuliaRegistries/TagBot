@@ -21,15 +21,16 @@ struct NetworkError <: Exception
     message::String
 end
 
-struct TemplateError <: Exception
-    message::String
-end
+"Errors that users can fix, which are not reported."
+const ExpectedError = Union{Abort,InvalidProject,UnsupportedError}
 
 function describe(@nospecialize(e::Any))::String
     e isa Abort && return e.message
     e isa InvalidProject && return e.message
     e isa NetworkError && return e.message
     e isa TemplateError && return e.message
+    e isa UnsupportedError &&
+        return "The changelog template uses $(e.feature), which TagBot does not support"
     if e isa HostError
         prefix = isempty(e.message) ? "" : e.message * ": "
         return string(prefix, e.status, " ", e.body)

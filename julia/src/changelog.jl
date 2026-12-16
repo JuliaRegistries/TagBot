@@ -171,8 +171,26 @@ end
 
 # Data for templates
 
+"An attribute that costs a request, which is only made if a template uses it."
+mutable struct Lazy <: LazyValue
+    const kind::Symbol
+    const key::String
+    const repo::RemoteRepo
+    done::Bool
+    value::Any
+end
+Lazy(kind::Symbol, key::String, repo::RemoteRepo) = Lazy(kind, key, repo, false, nothing)
+
+function JinjaTemplates.load(l::Lazy)
+    if !l.done
+        l.value = fetch_lazy(l)
+        l.done = true
+    end
+    return l.value
+end
+
 function template_user(user::Obj, repo::RemoteRepo)
-    data = Obj()
+    data = Mapping()
     login = text(user, "login")
     isempty(login) && return data
     # The user of the Copilot bot can't be requested.
@@ -201,7 +219,7 @@ end
 function template_item(item::Obj, repo::RemoteRepo)
     pull = is_pull(item)
     number = int(item, "number")
-    data = Obj()
+    data = Mapping()
     data["author"] = template_user(object(item, "user"), repo)
     data["body"] = field(item, "body")
     data["labels"] = Any[text(l, "name") for l in objects(field(item, "labels"))]
@@ -237,7 +255,7 @@ function changelog_data(r::Repo, tag::String, sha::String)
         issues = Obj[]
     end
     url = html_url(r.remote)
-    data = Obj()
+    data = Mapping()
     data["compare_url"] = previous === nothing ? nothing : "$url/compare/$previous...$tag"
     data["custom"] = custom_release_notes(r, tag)
     data["backport"] = !isempty(branches) && has_higher_version(r, tag)
@@ -256,5 +274,5 @@ function custom_changelog(r::Repo, template::Template, tag::String, sha::String)
     log_info("Generating changelog for version $tag ($sha)")
     data = changelog_data(r, tag, sha)
     log_debug("Changelog data: " * json(data; indent=2))
-    return String(strip(render(template, data)))
+    return String(strip(render_values(template, data)))
 end
