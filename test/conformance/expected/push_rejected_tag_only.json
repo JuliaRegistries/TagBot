@@ -1,0 +1,52 @@
+{
+  "exit": 1,
+  "log": [
+    "Found 2 total versions in registry",
+    "Version check complete: 1 new versions found (checked 2 total versions in N.NNs)",
+    "Processing version v0.2.0 (cae08be1c9d5ee0d402b17800df66925437116af)",
+    "Creating tag v0.2.0 at cae08be1c9d5ee0d402b17800df66925437116af without a release",
+    "::error ::stderr: remote: Permission to Owner/Foo.jl denied to github-actions[bot]. 403        %0ATo file://ROOT/remotes/Owner/Foo.jl%0A ! [remote rejected] v0.2.0 -> v0.2.0 (pre-receive hook declined)%0Aerror: failed to push some refs to 'file://ROOT/remotes/Owner/Foo.jl'",
+    "::error ::Failed to push tag v0.2.0. If this is due to workflow file changes in the tagged commit, use an SSH deploy key (see README) or manually run: git tag -a v0.2.0 cae08be1c9d5ee0d402b17800df66925437116af -m 'v0.2.0' && git push origin v0.2.0",
+    "::error ::Failed to process version v0.2.0: Git command 'git -C ROOT/tmp/tagbot_repo_X push origin v0.2.0' failed: remote: Permission to Owner/Foo.jl denied to github-actions[bot]. 403        %0ATo file://ROOT/remotes/Owner/Foo.jl%0A ! [remote rejected] v0.2.0 -> v0.2.0 (pre-receive hook declined)%0Aerror: failed to push some refs to 'file://ROOT/remotes/Owner/Foo.jl' (use a PAT with contents:write or a deploy key)",
+    "::error ::Failed to release versions: v0.2.0",
+    "Created issue for manual intervention: https://github.test/Owner/Foo.jl/issues/99"
+  ],
+  "repos": {
+    "Owner/Foo.jl": {
+      "refs/heads/main": "cae08be1c9d5ee0d402b17800df66925437116af",
+      "refs/tags/v0.1.0": {
+        "commit": "f5957b635597e53c55c1a87296fb408765e8ad27",
+        "tagger": "Author <author@example.com> 1704110400 +0000",
+        "message": "v0.1.0\n",
+        "signed": false
+      }
+    },
+    "JuliaRegistries/General": {
+      "refs/heads/main": "1fca350c6ff06d58a61bac7177a60bd68d60f789"
+    }
+  },
+  "writes": [
+    {
+      "method": "POST",
+      "path": "/repos/Owner/Foo.jl/issues",
+      "body": {
+        "title": "TagBot: Manual intervention needed for releases",
+        "body": "TagBot could not automatically create tags for the following versions.\n\n**Likely cause(s):**\n- The `GITHUB_TOKEN` lacks `contents: write` permission to push tags\n\n## Versions needing manual tagging\n\n- [ ] `v0.2.0` at commit `cae08be1`\n\n## How to fix\n\nRun these commands locally:\n\n```bash\ngit tag -a v0.2.0 cae08be1c9d5ee0d402b17800df66925437116af -m 'v0.2.0' && git push origin v0.2.0\n```\n\n## Prevent this in the future\n\n- Add `permissions: contents: write` to your TagBot workflow, or use a PAT/deploy key\n\n---\n*This issue was automatically created by TagBot. ([Run logs](https://github.test/Owner/Foo.jl/actions/runs/1234))*\n",
+        "labels": [
+          "tagbot-manual"
+        ]
+      },
+      "status": 201
+    }
+  ],
+  "reports": [],
+  "tokens": {
+    "JuliaRegistries/General": [
+      "gh-token"
+    ],
+    "Owner/Foo.jl": [
+      "gh-token"
+    ]
+  },
+  "reads": 9
+}

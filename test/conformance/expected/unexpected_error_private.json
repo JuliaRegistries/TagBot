@@ -1,0 +1,32 @@
+{
+  "exit": 1,
+  "log": [
+    "::error ::TagBot experienced an unexpected internal failure",
+    "<trace>"
+  ],
+  "repos": {
+    "Owner/Foo.jl": {
+      "refs/heads/main": "cae08be1c9d5ee0d402b17800df66925437116af",
+      "refs/tags/v0.1.0": {
+        "commit": "f5957b635597e53c55c1a87296fb408765e8ad27",
+        "tagger": "Author <author@example.com> 1704110400 +0000",
+        "message": "v0.1.0\n",
+        "signed": false
+      }
+    },
+    "JuliaRegistries/General": {
+      "refs/heads/main": "9a58b21abdc6b65ff4df81a6449fa98239d5fc0e"
+    }
+  },
+  "writes": [],
+  "reports": [],
+  "tokens": {
+    "JuliaRegistries/General": [
+      "gh-token"
+    ],
+    "Owner/Foo.jl": [
+      "gh-token"
+    ]
+  },
+  "reads": 7
+}

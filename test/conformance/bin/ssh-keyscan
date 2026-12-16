@@ -1,0 +1,2 @@
+#!/bin/sh
+echo "github.test ssh-rsa AAAA"

@@ -1,0 +1,67 @@
+{
+  "exit": 0,
+  "log": [
+    "Found 2 total versions in registry",
+    "Version check complete: 1 new versions found (checked 2 total versions in N.NNs)",
+    "Version v0.3.0 has the most recent commit, will be marked as latest",
+    "Processing version v0.3.0 (5e18d6bd8d5cc40f3c2cd1aa2e110581aff27802)",
+    "Generating conventional commits changelog",
+    "Creating GitHub release v0.3.0 at 5e18d6bd8d5cc40f3c2cd1aa2e110581aff27802",
+    "GitHub release v0.3.0 created successfully",
+    "Successfully released v0.3.0",
+    "Successfully released versions: v0.3.0"
+  ],
+  "repos": {
+    "Owner/Foo.jl": {
+      "refs/heads/main": "5e18d6bd8d5cc40f3c2cd1aa2e110581aff27802",
+      "refs/tags/v0.1.0": {
+        "commit": "f5957b635597e53c55c1a87296fb408765e8ad27",
+        "tagger": "Author <author@example.com> 1704110400 +0000",
+        "message": "v0.1.0\n",
+        "signed": false
+      },
+      "refs/tags/v0.2.0": {
+        "commit": "cae08be1c9d5ee0d402b17800df66925437116af",
+        "tagger": "Author <author@example.com> 1706788800 +0000",
+        "message": "v0.2.0\n",
+        "signed": false
+      },
+      "refs/tags/v0.3.0": {
+        "commit": "5e18d6bd8d5cc40f3c2cd1aa2e110581aff27802",
+        "tagger": "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> 1717200000 +0000",
+        "message": "- chore: BREAKING CHANGE here ([`9fc5f4e`](https://github.test/Owner/Foo.jl/commit/9fc5f4e)) - Author\n- perf!: faster ([`c314870`](https://github.test/Owner/Foo.jl/commit/c314870)) - Author\n\n- FEAT: capitals ([`5e18d6b`](https://github.test/Owner/Foo.jl/commit/5e18d6b)) - Author\n- feat(api)!: new API ([`3d8dd04`](https://github.test/Owner/Foo.jl/commit/3d8dd04)) - Author\n\n- fix: a bug | with pipe ([`0997966`](https://github.test/Owner/Foo.jl/commit/0997966)) - Author\n\n- perf!: faster ([`c314870`](https://github.test/Owner/Foo.jl/commit/c314870)) - Author\n\n- docs: words ([`ab13ee9`](https://github.test/Owner/Foo.jl/commit/ab13ee9)) - Author\n\n- chore: BREAKING CHANGE here ([`9fc5f4e`](https://github.test/Owner/Foo.jl/commit/9fc5f4e)) - Author\n\n- Not conventional ([`387858f`](https://github.test/Owner/Foo.jl/commit/387858f)) - Author\n- unknown: type ([`fb8f1bd`](https://github.test/Owner/Foo.jl/commit/fb8f1bd)) - Author\n\n**Full Changelog**: https://github.test/Owner/Foo.jl/compare/v0.2.0...v0.3.0\n",
+        "signed": false
+      }
+    },
+    "JuliaRegistries/General": {
+      "refs/heads/main": "7321a7860de1c4ffd8bacfed5be4ccf4818dded6"
+    }
+  },
+  "writes": [
+    {
+      "method": "POST",
+      "path": "/repos/Owner/Foo.jl/releases",
+      "body": {
+        "tag_name": "v0.3.0",
+        "draft": false,
+        "prerelease": false,
+        "generate_release_notes": false,
+        "name": "v0.3.0",
+        "body": "## v0.3.0\n\n### Breaking Changes\n\n- chore: BREAKING CHANGE here ([`9fc5f4e`](https://github.test/Owner/Foo.jl/commit/9fc5f4e)) - Author\n- perf!: faster ([`c314870`](https://github.test/Owner/Foo.jl/commit/c314870)) - Author\n\n### Features\n\n- FEAT: capitals ([`5e18d6b`](https://github.test/Owner/Foo.jl/commit/5e18d6b)) - Author\n- feat(api)!: new API ([`3d8dd04`](https://github.test/Owner/Foo.jl/commit/3d8dd04)) - Author\n\n### Bug Fixes\n\n- fix: a bug | with pipe ([`0997966`](https://github.test/Owner/Foo.jl/commit/0997966)) - Author\n\n### Performance Improvements\n\n- perf!: faster ([`c314870`](https://github.test/Owner/Foo.jl/commit/c314870)) - Author\n\n### Documentation\n\n- docs: words ([`ab13ee9`](https://github.test/Owner/Foo.jl/commit/ab13ee9)) - Author\n\n### Chores\n\n- chore: BREAKING CHANGE here ([`9fc5f4e`](https://github.test/Owner/Foo.jl/commit/9fc5f4e)) - Author\n\n### Other Changes\n\n- Not conventional ([`387858f`](https://github.test/Owner/Foo.jl/commit/387858f)) - Author\n- unknown: type ([`fb8f1bd`](https://github.test/Owner/Foo.jl/commit/fb8f1bd)) - Author\n\n**Full Changelog**: https://github.test/Owner/Foo.jl/compare/v0.2.0...v0.3.0\n",
+        "target_commitish": "main",
+        "make_latest": "true"
+      },
+      "status": 201
+    }
+  ],
+  "reports": [],
+  "tokens": {
+    "JuliaRegistries/General": [
+      "gh-token"
+    ],
+    "Owner/Foo.jl": [
+      "gh-token"
+    ]
+  },
+  "reads": 12
+}
