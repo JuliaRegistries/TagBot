@@ -12,7 +12,7 @@ function registry_clone(r::Repo)
         configure_ssh(r, r.config.registry_ssh, "", dir)
         url = "git@$(r.hostname):$(r.config.registry).git"
         git(r.git, "remote", "add", "origin", url; dir)
-        git(r.git, "fetch", "origin"; dir)
+        git(r.git, "fetch", "--depth=1", "origin"; dir)
         git(r.git, "checkout", default_branch(r.git; dir); dir)
         r.registry_clone = dir
     end

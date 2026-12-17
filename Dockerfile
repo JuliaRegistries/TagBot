@@ -16,6 +16,7 @@ RUN julia --project=/juliac -e 'using JuliaC; JuliaC.main(ARGS)' -- \
 # Error reports use this to name the functions that an error passed through.
 RUN nm --defined-only --print-size /opt/tagbot/bin/tagbot | grep ' [tT] julia_' | sort \
     > /opt/tagbot/bin/tagbot.sym
+RUN find /opt/tagbot -type f \( -name '*.so*' -o -name tagbot \) -exec strip --strip-unneeded {} +
 
 # The files for AWS Lambda.
 FROM scratch AS lambda
@@ -25,7 +26,7 @@ COPY julia/bootstrap /
 FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS action
 LABEL org.opencontainers.image.source="https://github.com/JuliaRegistries/TagBot"
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates git gnupg openssh-client \
+    && apt-get install -y --no-install-recommends ca-certificates git gpg gpg-agent openssh-client \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=builder /opt/tagbot /opt/tagbot
 # Commands like `python -m tagbot.local` have to keep working.
