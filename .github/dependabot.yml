@@ -12,15 +12,18 @@ updates:
         patterns:
           - "*"
 
-  - package-ecosystem: 'pip'
-    directory: '/'
+  - package-ecosystem: 'julia'
+    directories:
+      - '/julia'
+      - '/julia/juliac'
+      - '/test/conformance'
     schedule:
       interval: 'monthly'
     cooldown:
       default-days: 7
     open-pull-requests-limit: 99
     groups:
-      all-pip-packages:
+      all-julia-packages:
         patterns:
           - "*"
 

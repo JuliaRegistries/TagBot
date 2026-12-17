@@ -1,0 +1,42 @@
+{
+  "exit": 1,
+  "log": [
+    "Report: {",
+    "  \"image\": \"img\",",
+    "  \"repo\": \"Owner/Foo.jl\",",
+    "  \"run\": \"https://github.com/Owner/Foo.jl/actions/runs/123\",",
+    "  \"stacktrace\": \"Traceback:\\n  in foo\\nError: \\u00e9\"",
+    "}",
+    "Already reported in #1"
+  ],
+  "reads": 3,
+  "reports": [],
+  "repos": {
+    "Owner/Reports": {}
+  },
+  "tokens": {
+    "Owner/Foo.jl": [
+      "reports-token"
+    ],
+    "Owner/Reports": [
+      "reports-token"
+    ]
+  },
+  "writes": [
+    {
+      "body": {
+        "Name": "/tagbot/github-token",
+        "WithDecryption": true
+      },
+      "method": "POST",
+      "path": "/",
+      "status": 200
+    },
+    {
+      "body": {},
+      "method": "POST",
+      "path": "/2018-06-01/runtime/invocation/request-0/response",
+      "status": 202
+    }
+  ]
+}

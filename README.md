@@ -67,12 +67,8 @@ with:
 ```
 
 Notes:
-- `python-gitlab` is required for runtime GitLab support (installed as a
-  dependency in development or CI). If it is missing and a GitLab URL is
-  provided, TagBot will raise an informative error.
-- The current GitLab integration implements a pragmatic subset of features
-  needed by TagBot, mapping to the PyGithub usage in this project.
-
+- Only tags can be created on GitLab, so `release: false` is required
+  ([#629](https://github.com/JuliaRegistries/TagBot/issues/629)).
 
 ### SSH Deploy Keys
 
@@ -532,7 +528,7 @@ The simplest way to run TagBot manually is through Docker and the `tagbot.local`
 
 ```sh
 $ docker run --rm ghcr.io/juliaregistries/tagbot python -m tagbot.local --help
-Usage: __main__.py [OPTIONS]
+Usage: python -m tagbot.local [OPTIONS]
 
 Options:
   --repo TEXT        Repo to tag
@@ -555,13 +551,13 @@ $ docker run --rm ghcr.io/juliaregistries/tagbot python -m tagbot.local \
 Only the `repo`, `version`, and `token` options are required, and you will be prompted if you don't provide them.
 For instructions on how to obtain a token, see [Personal Access Tokens (PATs)](#personal-access-tokens-pats).
 
-You can also run the code outside of Docker, but you'll just need to install [Poetry](https://python-poetry.org) first, and ensure that you have Python 3.12.
+You can also run the code outside of Docker with Julia 1.13.
 
 ```sh
 $ git clone https://github.com/JuliaRegistries/TagBot  # Consider --branch vA.B.C
 $ cd TagBot
-$ poetry install --all-extras
-$ poetry run python -m tagbot.local --help
+$ julia --project=julia -e 'using Pkg; Pkg.instantiate()'
+$ julia --project=julia -m TagBot local --help
 ```
 
 ## Troubleshooting

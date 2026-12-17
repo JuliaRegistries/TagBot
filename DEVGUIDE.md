@@ -28,29 +28,44 @@ TagBot has three components:
 
 | Component | Location | Purpose |
 |-----------|----------|---------|
-| GitHub Action | `tagbot/action/` | Main functionality, runs in Docker |
-| Web Service | `tagbot/web/` | Error reporting API on AWS Lambda (julia-tagbot.com) |
-| Local CLI | `tagbot/local/` | Manual usage outside GitHub Actions |
+| GitHub Action | `julia/` | Main functionality, runs in Docker |
+| Local CLI | `julia/src/local.jl` | Manual usage outside GitHub Actions |
+| Web Service | `julia/src/web.jl` | Error reporting API on AWS Lambda (julia-tagbot.com) |
+
+All three are the same program, written in Julia.
 
 ### File Structure
 
 ```
-tagbot/
-├── __init__.py           # LogFormatter, logger
-├── action/
-│   ├── __init__.py       # TAGBOT_WEB, Abort, InvalidProject exceptions
-│   ├── __main__.py       # GitHub Action entrypoint
-│   ├── changelog.py      # Release notes generation (Jinja2)
-│   ├── git.py            # Git command wrapper
-│   ├── gitlab.py         # GitLab API wrapper (optional)
-│   └── repo.py           # Core logic: version discovery, release creation
-├── local/
-│   └── __main__.py       # CLI entrypoint
-└── web/
-    ├── __init__.py       # Flask app, /report endpoint
-    ├── reports.py        # Error report processing
-    └── templates/        # HTML templates
+julia/
+├── Project.toml, Manifest.toml
+├── juliac/               # Version of the compiler
+├── python.sh             # The image's `python` command, see below
+├── bootstrap             # Starts the web service on AWS Lambda
+├── src/
+│   ├── TagBot.jl         # Entrypoint
+│   ├── action.jl         # The action: reads the inputs and releases all new versions
+│   ├── local.jl          # Command line interface
+│   ├── registry.jl       # Finds new versions and their commits
+│   ├── release.jl        # Creates releases, merges release branches
+│   ├── changelog.jl      # Data for changelog templates, GitHub's generated notes
+│   ├── conventional.jl   # Changelogs from conventional commits
+│   ├── web.jl            # Web service
+│   ├── report.jl         # Error reports and issues for manual intervention
+│   ├── repo.jl           # Configuration, tags and other data of the repository
+│   ├── git.jl, keys.jl   # Git commands, SSH and GPG keys
+│   ├── host.jl, http.jl  # GitHub and GitLab APIs, requests with retries
+│   └── ...
+└── test/                 # Tests of helper functions
+bin/publish.jl            # Publishes a release
+test/conformance/         # Tests of the whole program
 ```
+
+### The Julia Program
+
+- It is compiled with `juliac --trim`, see `Dockerfile`. The compiler rejects calls that it can't resolve, so values from JSON, TOML and templates are narrowed with `isa`. It doesn't report calls that always fail; [JET.jl](https://github.com/aviatesk/JET.jl) does.
+- TagBot used to be written in Python. `julia/python.sh` is the image's `python` command, so that `python -m tagbot.local` keeps working.
+- Changelog templates are Jinja templates. [JinjaTemplates.jl](https://github.com/IanButterworth/JinjaTemplates.jl) renders them, and gives a clear error for the features that it doesn't support.
 
 ---
 
@@ -60,7 +75,7 @@ tagbot/
 
 **Private registries**: With `registry_ssh` input, the registry is cloned via SSH instead of the API.
 
-**GitLab support**: `gitlab.py` provides a PyGithub-compatible wrapper for python-gitlab.
+**GitLab support**: Only tags can be created, not releases.
 
 **SSH keys**: Used when `GITHUB_TOKEN` can't push (e.g. protected branches, workflow files).
 
@@ -101,9 +116,9 @@ The web service runs on AWS Lambda via AWS SAM.
 
 ### Prerequisites
 
-- AWS SAM CLI (`brew install aws-sam-cli` or `pip install aws-sam-cli`)
+- AWS SAM CLI (`brew install aws-sam-cli`)
 - AWS credentials with deployment permissions
-- Python 3.12+ venv (the Makefile uses `--platform manylinux2014_x86_64` pip flags to cross-install Linux wheels, so Docker is **not** required)
+- Docker with buildx, to compile the program. The functions run on arm64, so this is slow on other machines
 
 ### Setup
 
@@ -114,12 +129,6 @@ aws configure --profile julia_tagbot  # region: us-east-1
 ### Deployment
 
 ```bash
-# Activate the venv (must be Python 3.12+ so pip markers match)
-source .venv/bin/activate
-
-# Pre-generate requirements.txt (poetry is not available in Lambda build containers)
-poetry export --extras web --without-hashes --output requirements.txt
-
 # Production (with custom domain julia-tagbot.com)
 sam build && sam deploy --config-env prod \
   --parameter-overrides "TagbotCommit=$(git rev-parse HEAD)" \
@@ -131,7 +140,7 @@ sam build && sam deploy \
   --profile julia_tagbot
 ```
 
-> **Note**: Do NOT use `sam build --use-container`. SAM's CopySource follows symlinks in `.venv/` which don't exist inside the container, causing build failures. The Makefile's `--platform manylinux2014_x86_64 --only-binary=:all:` pip flags handle cross-compilation without Docker.
+Both functions are the same program on the `provided.al2023` runtime, and `Handler` in `template.yaml` selects what it does. To try the result of `sam build` in an imitation of Lambda, run `./bin/test-lambda.sh`.
 
 ### Configuration
 
@@ -149,12 +158,6 @@ sam build && sam deploy \
 The GitHub token is stored in SSM Parameter Store as a SecureString at `/tagbot/github-token` and read at runtime by the reports Lambda.
 
 ### Troubleshooting
-
-**Missing Python modules on Lambda** (`No module named 'flask'`): Your local Python is likely < 3.12, so pip skips packages with `python_version >= "3.12"` markers. Use the `.venv` (Python 3.13) or ensure `--python-version 3.12` is passed to pip.
-
-**Invalid ELF header on Lambda** (`_rust.abi3.so: invalid ELF header`): Native extensions were built for macOS. The Makefile passes `--platform manylinux2014_x86_64 --only-binary=:all:` to pip, which installs Linux wheels. If this still happens, run `rm -rf .aws-sam/` and rebuild.
-
-**`sam build --use-container` fails with `.venv`**: SAM's CopySource tries to follow `.venv/bin/python3` symlinks inside the container where they don't exist. `.samignore` does not help. Use the default `sam build` (without `--use-container`) instead.
 
 **Stale cached state**: Try `rm -rf .aws-sam/` and rebuild.
 
@@ -210,28 +213,15 @@ aws lambda update-function-configuration --profile julia_tagbot --region us-east
 
 | Item | Value |
 |------|-------|
-| Language | Python 3.12+ (Docker uses 3.15, Lambda uses 3.12) |
-| Formatter | black |
-| Linter | flake8 |
-| Type Checker | mypy (stubs in `stubs/`) |
-| Tests | pytest |
-| Package Manager | pip (pyproject.toml) |
+| Language | Julia 1.13 |
+| Tests | `julia/test/`, `test/conformance/` |
+| Package Manager | Pkg (`julia/Project.toml`) |
 
 ### Coding Conventions
 
-**Style**:
-- `black` formatting, 88 char lines
-- Type hints on all functions
-- Prefer `Optional[X]` over `X | None`
-
-**Naming**:
-- `_method` for private
-- `__cache` for cache attributes
-- `UPPER_SNAKE` for constants
-
 **Logging**:
-- Use `from .. import logger`
-- Never log secrets (use `_sanitize()`)
+- Use `log_info`, `log_warning` etc., or `web_log` in the web service
+- Never log secrets (use `sanitize`)
 
 ### Design Principles
 
@@ -242,48 +232,32 @@ aws lambda update-function-configuration --profile julia_tagbot --region us-east
 
 ### Testing
 
-```bash
-# Setup
-python3 -m venv .venv && source .venv/bin/activate
-pip install '.[all]' && pip install pytest pytest-cov black flake8 mypy boto3
-
-# Run all checks
-make test
-
-# Individual checks
-make pytest black flake8 mypy
-```
-
-**Test locations**: `test/action/`, `test/web/`, `test/test_tagbot.py`
-
-**Conformance tests** (`test/conformance/`) run TagBot as a program against a local imitation of GitHub and real git repositories, and compare the results with recorded ones. Run them with `make conformance`.
+**Conformance tests** (`test/conformance/`) run TagBot as a program against a local imitation of GitHub and AWS and real git repositories, and compare the results with recorded ones. Those of the action were mostly recorded with the Python version, so a change in them can be a change for users.
 
 ```bash
-# Test another implementation, which is run with `-m tagbot.action` or `-m tagbot.local`
-TAGBOT_PYTHON=/opt/tagbot/bin/tagbot make conformance
+# Build the image and run them in it
+make test-docker
+
+# Run some of them
+./bin/test-docker.sh first_release gpg
 
 # Record new results after an intended change
-TAGBOT_RECORD=1 make conformance
-```
+TAGBOT_RECORD=1 make test-docker
 
-> **Warning**: `poetry run pytest` can silently run against a stale copy of
-> tagbot installed in the venv's site-packages instead of the local sources,
-> making test results not reflect your edits. Use `poetry run python -m pytest`
-> (or `make pytest`), which puts the repo root first on `sys.path`.
+# Test helper functions
+make test
+```
 
 ### What NOT to Do
 
-- ❌ Print statements (use logger)
-- ❌ Catch broad `Exception` without re-raising
+- ❌ Print statements (use the logging functions)
 - ❌ API calls in loops without caching
 - ❌ Store secrets longer than necessary
-- ❌ Modify `action.yml` without updating `pyproject.toml` version
-- ❌ Add dependencies without updating `pyproject.toml`
 
 ### Checklist
 
 - [ ] Understand the data flow
 - [ ] Check if caching exists for your use case
 - [ ] Write tests
-- [ ] Run `make test`
+- [ ] Run `make test` and `make test-docker`
 - [ ] Update DEVGUIDE.md if architecture changes

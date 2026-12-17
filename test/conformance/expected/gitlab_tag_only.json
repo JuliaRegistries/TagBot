@@ -1,5 +1,13 @@
 {
   "exit": 0,
+  "log": [
+    "Found 1 total versions in registry",
+    "Version check complete: 1 new versions found (checked 1 total versions in N.NNs)",
+    "Processing version v0.2.0 (cae08be1c9d5ee0d402b17800df66925437116af)",
+    "Creating tag v0.2.0 at cae08be1c9d5ee0d402b17800df66925437116af without a release",
+    "Successfully released v0.2.0",
+    "Successfully released versions: v0.2.0"
+  ],
   "repos": {
     "Owner/Foo.jl": {
       "refs/heads/main": "cae08be1c9d5ee0d402b17800df66925437116af",
