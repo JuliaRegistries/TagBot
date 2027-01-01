@@ -48,9 +48,16 @@ const LOCAL_FLAGS = ["draft", "release", "no-release"]
 function read_line()
     line = UInt8[]
     byte = Ref{UInt8}(0)
-    while (@ccall read(0::Cint, byte::Ptr{UInt8}, 1::Csize_t)::Cssize_t) == 1
-        byte[] == UInt8('\n') && return String(strip(String(line)))
-        push!(line, byte[])
+    while true
+        n = @ccall read(0::Cint, byte::Ptr{UInt8}, 1::Csize_t)::Cssize_t
+        if n == 1
+            byte[] == UInt8('\n') && return String(strip(String(line)))
+            push!(line, byte[])
+        elseif n == -1 && Libc.errno() in (Libc.EAGAIN, Libc.EINTR)
+            sleep(0.01) # the other end of a non-blocking pipe has not written yet
+        else
+            break
+        end
     end
     isempty(line) && throw(Abort("Aborted!"))
     return String(strip(String(line)))
