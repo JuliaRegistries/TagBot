@@ -1444,7 +1444,8 @@ class Repo:
         )
         deploy_key_url = "https://github.com/JuliaRegistries/TagBot#ssh-deploy-key"
 
-        all_errors = " ".join(err for _, _, err in failures)
+        # GitHub writes "`workflows` permission".
+        all_errors = " ".join(err for _, _, err in failures).replace("`", "")
         has_workflow_perm = "workflows permission" in all_errors
         has_ssh_denied = "Permission denied (publickey)" in all_errors
         has_token_403 = "denied to github-actions" in all_errors or (
