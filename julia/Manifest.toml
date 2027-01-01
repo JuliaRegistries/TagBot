@@ -2,7 +2,7 @@
 
 julia_version = "1.13.5"
 manifest_format = "2.1"
-project_hash = "781b6270be5ea9d910a520b1eafd2f35340a35c0"
+project_hash = "8a2933b8c9689faa0766d5ff7360a11ea933322f"
 
 [[deps.Artifacts]]
 uuid = "56f22d72-fd6d-98f1-02f0-08ddc0907c33"
@@ -35,8 +35,7 @@ version = "1.13.4"
 
 [[deps.JinjaTemplates]]
 git-tree-sha1 = "c4b9a981b69b9feb5d0fe1a4560dfc6e3a5a883e"
-repo-rev = "6a14576762f72cb7f68e44b35f53ee5de0132005"
-repo-url = "https://github.com/IanButterworth/JinjaTemplates.jl"
+registries = "General"
 uuid = "11926135-2b08-40a1-867f-d470cb8f2c91"
 version = "0.1.0"
 
