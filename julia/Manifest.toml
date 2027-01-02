@@ -138,7 +138,7 @@ version = "1.0.3"
 deps = ["Dates", "JSON", "JinjaTemplates", "LibCURL", "SHA", "TOML"]
 path = "."
 uuid = "5bbd4eb9-893e-4f58-9b62-ceb8f225c49e"
-version = "1.26.4"
+version = "1.27.0"
 
 [[deps.UUIDs]]
 deps = ["Random", "SHA"]

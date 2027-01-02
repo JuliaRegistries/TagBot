@@ -1,6 +1,6 @@
 name = "TagBot"
 uuid = "5bbd4eb9-893e-4f58-9b62-ceb8f225c49e"
-version = "1.26.4"
+version = "1.27.0"
 
 [deps]
 Dates = "ade2ca70-3891-5945-98fb-dc099432e06a"
