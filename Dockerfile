@@ -1,4 +1,4 @@
-FROM julia:1.13.5-trixie@sha256:a3e5e489040e66658cbd27708daeefc0643274fa8524d925540708b35156bc54 AS builder
+FROM julia:1.13.5-trixie@sha256:49ced599f4567ce244c21c1030c332263004362f7fd03e7ed192f7a593faf310 AS builder
 
 RUN apt-get update && apt-get install -y --no-install-recommends binutils gcc libc6-dev
 COPY julia/juliac /juliac
@@ -23,7 +23,7 @@ FROM scratch AS lambda
 COPY --from=builder /opt/tagbot /
 COPY julia/bootstrap /
 
-FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS action
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS action
 LABEL org.opencontainers.image.source="https://github.com/JuliaRegistries/TagBot"
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates git gpg gpg-agent openssh-client \
