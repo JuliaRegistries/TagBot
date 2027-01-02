@@ -1,0 +1,64 @@
+{
+  "exit": 1,
+  "log": [
+    "Found 2 total versions in registry",
+    "Version check complete: 1 new versions found (checked 2 total versions in N.NNs)",
+    "Version v0.2.0 has the most recent commit, will be marked as latest",
+    "Processing version v0.2.0 (cae08be1c9d5ee0d402b17800df66925437116af)",
+    "Generating changelog for version v0.2.0 (cae08be1c9d5ee0d402b17800df66925437116af)",
+    "::warning ::No registry pull request was found for this version",
+    "Creating GitHub release v0.2.0 at cae08be1c9d5ee0d402b17800df66925437116af",
+    "::error ::Release creation blocked: token lacks required permissions. Use a PAT with contents:write (and workflows if tagging workflow changes).",
+    "::error ::Failed to process version v0.2.0: Resource not accessible by integration: 403 {\"message\": \"Resource not accessible by integration\"}",
+    "::warning ::GitHub returned 403 Resource not accessible by integration; skipping internal error reporting for this known permissions scenario.",
+    "::error ::Failed to release versions: v0.2.0",
+    "::warning ::Could not create issue for manual intervention: GET request gave too many 503 errors"
+  ],
+  "reads": 25,
+  "reports": [],
+  "repos": {
+    "JuliaRegistries/General": {
+      "refs/heads/main": "1fca350c6ff06d58a61bac7177a60bd68d60f789"
+    },
+    "Owner/Foo.jl": {
+      "refs/heads/main": "cae08be1c9d5ee0d402b17800df66925437116af",
+      "refs/tags/v0.1.0": {
+        "commit": "f5957b635597e53c55c1a87296fb408765e8ad27",
+        "message": "v0.1.0\n",
+        "signed": false,
+        "tagger": "Author <author@example.com> 1704110400 +0000"
+      },
+      "refs/tags/v0.2.0": {
+        "commit": "cae08be1c9d5ee0d402b17800df66925437116af",
+        "message": "x\n",
+        "signed": false,
+        "tagger": "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> 1717200000 +0000"
+      }
+    }
+  },
+  "tokens": {
+    "JuliaRegistries/General": [
+      "gh-token"
+    ],
+    "Owner/Foo.jl": [
+      "gh-token"
+    ]
+  },
+  "writes": [
+    {
+      "body": {
+        "body": "x",
+        "draft": false,
+        "generate_release_notes": false,
+        "make_latest": "true",
+        "name": "v0.2.0",
+        "prerelease": false,
+        "tag_name": "v0.2.0",
+        "target_commitish": "main"
+      },
+      "method": "POST",
+      "path": "/repos/Owner/Foo.jl/releases",
+      "status": 403
+    }
+  ]
+}

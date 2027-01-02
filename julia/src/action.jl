@@ -116,7 +116,13 @@ function run_action(r::Repo, event::Obj)
         names = join([f.version for f in failures], ", ")
         log_error("Failed to release versions: $names")
         manual = filter(needs_manual_release, failures)
-        isempty(manual) || is_gitlab(r) || create_manual_issue(r, manual)
+        try
+            isempty(manual) || is_gitlab(r) || create_manual_issue(r, manual)
+        catch e
+            # The run has failed already, which this must not hide.
+            e isa Union{HostError,NetworkError} || rethrow()
+            log_warning("Could not create issue for manual intervention: $(describe(e))")
+        end
     end
     log_metrics()
     return isempty(failures) ? 0 : 1
