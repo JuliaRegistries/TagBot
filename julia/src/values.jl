@@ -27,16 +27,6 @@ objects(o::Any)::Vector{Obj} =
 table(d::Dict{String,Any}, key::String)::Dict{String,Any} =
     (v = get(d, key, nothing); v isa Dict{String,Any} ? v : Dict{String,Any}())
 
-"Format a number with a fixed number of decimals."
-function fixed(x::Float64, digits::Int)
-    isfinite(x) || return isnan(x) ? "nan" : x > 0 ? "inf" : "-inf"
-    scaled = round(Int128, abs(x) * 10.0^digits)
-    s = lpad(string(scaled), digits + 1, '0')
-    sign = signbit(x) ? "-" : ""
-    digits == 0 && return sign * s
-    return string(sign, s[1:(end - digits)], ".", s[(end - digits + 1):end])
-end
-
 function write_json_string(io::IOBuffer, s::String)
     print(io, '"')
     for c in s
@@ -178,10 +168,4 @@ function parse_date(s::String)::Union{DateTime,Nothing}
     return m[7] == "-" ? date + offset : date - offset
 end
 
-function date_string(d::DateTime)
-    pad(x) = lpad(string(x), 2, '0')
-    return string(
-        lpad(string(year(d)), 4, '0'), "-", pad(month(d)), "-", pad(day(d)), "T",
-        pad(hour(d)), ":", pad(minute(d)), ":", pad(second(d)),
-    )
-end
+date_string(d::DateTime) = Dates.format(d, dateformat"yyyy-mm-ddTHH:MM:SS")
