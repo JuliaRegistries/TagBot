@@ -1,0 +1,39 @@
+{
+  "exit": 0,
+  "log": [
+    "Found 2 total versions in registry",
+    "Version check complete: 0 new versions found (checked 2 total versions in N.NNs)",
+    "No new versions to release"
+  ],
+  "reads": 8,
+  "reports": [],
+  "repos": {
+    "JuliaRegistries/General": {
+      "refs/heads/main": "1fca350c6ff06d58a61bac7177a60bd68d60f789"
+    },
+    "Owner/Foo.jl": {
+      "refs/heads/main": "cae08be1c9d5ee0d402b17800df66925437116af",
+      "refs/tags/v0.1.0": {
+        "commit": "f5957b635597e53c55c1a87296fb408765e8ad27",
+        "message": "v0.1.0\n",
+        "signed": false,
+        "tagger": "Author <author@example.com> 1704110400 +0000"
+      },
+      "refs/tags/v0.2.0": {
+        "commit": "cae08be1c9d5ee0d402b17800df66925437116af",
+        "message": "v0.2.0\n",
+        "signed": false,
+        "tagger": "Author <41898282+github-actions[bot]@users.noreply.github.com> NOW +0000"
+      }
+    }
+  },
+  "tokens": {
+    "JuliaRegistries/General": [
+      "gh-token"
+    ],
+    "Owner/Foo.jl": [
+      "gh-token"
+    ]
+  },
+  "writes": []
+}

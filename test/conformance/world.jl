@@ -32,7 +32,8 @@ function Repo(root::String, name::String, branch::String, private::Bool)
     return r
 end
 
-function git_command(r::Repo, directory::String, args, date::String)
+function git_command(r::Repo, directory::String, args, date::String,
+                     email::String="author@example.com")
     env = [
         "PATH" => ENV["PATH"],
         "HOME" => r.work,
@@ -40,15 +41,16 @@ function git_command(r::Repo, directory::String, args, date::String)
         "GIT_AUTHOR_NAME" => "Author",
         "GIT_AUTHOR_EMAIL" => "author@example.com",
         "GIT_COMMITTER_NAME" => "Author",
-        "GIT_COMMITTER_EMAIL" => "author@example.com",
+        "GIT_COMMITTER_EMAIL" => email,
         "GIT_AUTHOR_DATE" => date,
         "GIT_COMMITTER_DATE" => date,
     ]
     return setenv(`git -C $directory $args`, env)
 end
 
-git(r::Repo, args::String...; date::String="2024-01-01T00:00:00Z") =
-    String(strip(read(git_command(r, r.work, args, date), String)))
+git(r::Repo, args::String...; date::String="2024-01-01T00:00:00Z",
+    email::String="author@example.com") =
+    String(strip(read(git_command(r, r.work, args, date, email), String)))
 
 "Run a Git command in the bare repository, or return `nothing` if it fails."
 function show_raw(r::Repo, args::String...)
@@ -351,7 +353,14 @@ function route_repo(w::World, r::Repo, method, path, query, body)
     if (m = match(r"^/git/tags/(\w+)$", path)) !== nothing
         sha = show(r, "rev-parse", "$(m[1])^{commit}")
         sha === nothing && return MISSING
-        return 200, Dic("sha" => m[1], "object" => Dic("type" => "commit", "sha" => sha))
+        email, date, message = split(show(
+            r, "for-each-ref", "--points-at=$sha", "--count=1",
+            "--format=%(taggeremail:trim)%09%(taggerdate:iso-strict)%09%(contents)",
+            "refs/tags",
+        ), '\t'; limit=3)
+        return 200, Dic("sha" => m[1], "message" => message,
+                        "tagger" => Dic("email" => email, "date" => date),
+                        "object" => Dic("type" => "commit", "sha" => sha))
     end
     if (m = match(r"^/commits/(\w+)$", path)) !== nothing
         log = show(r, "log", "-1", "--format=%H %T %aI", String(m[1]))

@@ -32,3 +32,20 @@ end
         @test TagBot.precedes(a, b) == (i < j)
     end
 end
+
+@testset "retrying refused releases" begin
+    function expects(; days=1, email="bot@example.com", message="Notes")
+        date = TagBot.date_string(TagBot.now(TagBot.UTC) - TagBot.Day(days)) * "Z"
+        data = Obj("message" => message, "tagger" => Obj("date" => date, "email" => email))
+        return TagBot.expects_release("v1.0.0", "bot@example.com", data)
+    end
+    signature = "\n-----BEGIN PGP SIGNATURE-----\n\nabc\n-----END PGP SIGNATURE-----\n"
+    @test expects()
+    @test expects(message="")
+    @test expects(message="Notes" * signature)
+    @test !expects(days=31)
+    @test !expects(email="someone@example.com")
+    @test !expects(message="v1.0.0\n")
+    @test !expects(message="v1.0.0" * signature)
+    @test !TagBot.expects_release("v1.0.0", "bot@example.com", Obj())
+end
