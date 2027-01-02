@@ -341,7 +341,7 @@ jobs:
     env:
       TAGBOT_MAX_PRS_TO_CHECK: 500  # Increase limit if needed
     steps:
-      - uses: JuliaRegistries/TagBot@9f9af5bd4cfd9394a35f13fa355f644cfba8ed87 # v1.26.4
+      - uses: JuliaRegistries/TagBot@255c54238b9eedb6ff2e9911a9ababd5a3af495d # v1.27.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 ```
@@ -466,14 +466,14 @@ the action configuration should look something like
 ```yml
     steps:
       - name: Tag top-level package
-        uses: JuliaRegistries/TagBot@9f9af5bd4cfd9394a35f13fa355f644cfba8ed87 # v1.26.4
+        uses: JuliaRegistries/TagBot@255c54238b9eedb6ff2e9911a9ababd5a3af495d # v1.27.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           # Edit the following line to reflect the actual name of the GitHub Secret containing your private key
           ssh: ${{ secrets.DOCUMENTER_KEY }}
           # ssh: ${{ secrets.NAME_OF_MY_SSH_PRIVATE_KEY_SECRET }}
       - name: Tag subpackage A
-        uses: JuliaRegistries/TagBot@9f9af5bd4cfd9394a35f13fa355f644cfba8ed87 # v1.26.4
+        uses: JuliaRegistries/TagBot@255c54238b9eedb6ff2e9911a9ababd5a3af495d # v1.27.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           # Edit the following line to reflect the actual name of the GitHub Secret containing your private key
@@ -481,7 +481,7 @@ the action configuration should look something like
           # ssh: ${{ secrets.NAME_OF_MY_SSH_PRIVATE_KEY_SECRET }}
           subdir: SubpackageA.jl
       - name: Tag subpackage B
-        uses: JuliaRegistries/TagBot@9f9af5bd4cfd9394a35f13fa355f644cfba8ed87 # v1.26.4
+        uses: JuliaRegistries/TagBot@255c54238b9eedb6ff2e9911a9ababd5a3af495d # v1.27.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           # Edit the following line to reflect the actual name of the GitHub Secret containing your private key
@@ -496,7 +496,7 @@ specify a different tag prefix as an input:
 ```yml
     steps:
       - name: Tag subpackage A
-        uses: JuliaRegistries/TagBot@9f9af5bd4cfd9394a35f13fa355f644cfba8ed87 # v1.26.4
+        uses: JuliaRegistries/TagBot@255c54238b9eedb6ff2e9911a9ababd5a3af495d # v1.27.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           # Edit the following line to reflect the actual name of the GitHub Secret containing your private key

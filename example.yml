@@ -14,7 +14,7 @@ jobs:
     # ubuntu-slim doesn't support containers, and thus won't work
     runs-on: ubuntu-latest
     steps:
-      - uses: JuliaRegistries/TagBot@9f9af5bd4cfd9394a35f13fa355f644cfba8ed87 # v1.26.4
+      - uses: JuliaRegistries/TagBot@255c54238b9eedb6ff2e9911a9ababd5a3af495d # v1.27.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           # For commits that modify workflow files: SSH key enables tagging, but
