@@ -28,7 +28,7 @@ mutable struct Metrics
 end
 const METRICS = Metrics(0.0, 0, 0, 0)
 
-seconds(t::Float64) = string(fixed(t, 2), "s")
+seconds(t::Float64) = @sprintf("%.2fs", t)
 
 function log_metrics()
     log_info(

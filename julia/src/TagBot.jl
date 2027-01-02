@@ -12,6 +12,7 @@ using JSON: JSON
 using JinjaTemplates: JinjaTemplates, LazyValue, Mapping, Template, TemplateError,
                       UnsupportedError, render_values
 using LibCURL
+using Printf: @sprintf
 using SHA: sha256
 using TOML: TOML
 

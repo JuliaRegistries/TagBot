@@ -2,7 +2,7 @@
 
 julia_version = "1.13.5"
 manifest_format = "2.1"
-project_hash = "8a2933b8c9689faa0766d5ff7360a11ea933322f"
+project_hash = "a1983f75a780eb302bf861acd10da61a958cf466"
 
 [[deps.Artifacts]]
 uuid = "56f22d72-fd6d-98f1-02f0-08ddc0907c33"
@@ -135,7 +135,7 @@ uuid = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
 version = "1.0.3"
 
 [[deps.TagBot]]
-deps = ["Dates", "JSON", "JinjaTemplates", "LibCURL", "SHA", "TOML"]
+deps = ["Dates", "JSON", "JinjaTemplates", "LibCURL", "Printf", "SHA", "TOML"]
 path = "."
 uuid = "5bbd4eb9-893e-4f58-9b62-ceb8f225c49e"
 version = "1.27.0"
