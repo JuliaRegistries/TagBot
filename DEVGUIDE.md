@@ -102,19 +102,20 @@ The web service runs on AWS Lambda via AWS SAM.
 ### Prerequisites
 
 - AWS SAM CLI (`brew install aws-sam-cli` or `pip install aws-sam-cli`)
-- AWS credentials with deployment permissions
-- Python 3.12+ venv (the Makefile uses `--platform manylinux2014_x86_64` pip flags to cross-install Linux wheels, so Docker is **not** required)
+- AWS credentials with the AdministratorAccess role (PowerUserAccess lacks `iam:GetRole`, so the deploy rolls back)
+- Python 3.12 venv, matching the Lambda runtime (the Makefile uses `--platform manylinux2014_x86_64` pip flags to cross-install Linux wheels, so Docker is **not** required)
 
 ### Setup
 
 ```bash
-aws configure --profile julia_tagbot  # region: us-east-1
+aws configure --profile julia_tagbot        # region: us-east-1, for logs and checks
+aws configure --profile julia_tagbot_admin  # region: us-east-1, for deploys
 ```
 
 ### Deployment
 
 ```bash
-# Activate the venv (must be Python 3.12+ so pip markers match)
+# Activate the venv (must be exactly Python 3.12 so pip markers match)
 source .venv/bin/activate
 
 # Pre-generate requirements.txt (poetry is not available in Lambda build containers)
@@ -123,12 +124,12 @@ poetry export --extras web --without-hashes --output requirements.txt
 # Production (with custom domain julia-tagbot.com)
 sam build && sam deploy --config-env prod \
   --parameter-overrides "TagbotCommit=$(git rev-parse HEAD)" \
-  --profile julia_tagbot
+  --profile julia_tagbot_admin
 
 # Dev
 sam build && sam deploy \
   --parameter-overrides "TagbotCommit=$(git rev-parse HEAD)" \
-  --profile julia_tagbot
+  --profile julia_tagbot_admin
 ```
 
 > **Note**: Do NOT use `sam build --use-container`. SAM's CopySource follows symlinks in `.venv/` which don't exist inside the container, causing build failures. The Makefile's `--platform manylinux2014_x86_64 --only-binary=:all:` pip flags handle cross-compilation without Docker.
@@ -150,7 +151,7 @@ The GitHub token is stored in SSM Parameter Store as a SecureString at `/tagbot/
 
 ### Troubleshooting
 
-**Missing Python modules on Lambda** (`No module named 'flask'`): Your local Python is likely < 3.12, so pip skips packages with `python_version >= "3.12"` markers. Use the `.venv` (Python 3.13) or ensure `--python-version 3.12` is passed to pip.
+**Missing Python modules on Lambda** (`No module named 'flask'` or `'typing_extensions'`): The build venv is not Python 3.12. pip evaluates `python_version` markers against the Python it runs on, even with `--python-version 3.12`, so it skips packages that only 3.12 needs. Rebuild with a Python 3.12 venv. The index page can still work when the reports Lambda is broken, so check its logs too.
 
 **Invalid ELF header on Lambda** (`_rust.abi3.so: invalid ELF header`): Native extensions were built for macOS. The Makefile passes `--platform manylinux2014_x86_64 --only-binary=:all:` to pip, which installs Linux wheels. If this still happens, run `rm -rf .aws-sam/` and rebuild.
 
