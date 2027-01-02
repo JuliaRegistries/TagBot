@@ -7,48 +7,35 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    env:
-      COLUMNS: 200
+    permissions:
+      actions: write # To delete old caches
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: julia-actions/setup-julia@da908477b5db94c10ffce8cfea9f2b3b9d5db687 # v3.0.3
         with:
-          python-version: 3.12
-      - run: pip install poetry
-      - run: poetry install --all-extras
-      - run: poetry run make test
+          version: '1.13'
+      - uses: julia-actions/cache@9353db09a0f2bbbdec6f41791918c75d37391b36 # v3.5.0
+      - uses: julia-actions/julia-buildpkg@e3eb439fad4f9aba7da2667e7510e4a46ebc46e1 # v1.7.0
+        with:
+          project: julia
+      - uses: julia-actions/julia-runtest@e89ac6c957d7c4d7e0cb3162f12d8290a008f9d1 # v1.13.0
+        with:
+          project: julia
   docker:
     runs-on: ubuntu-latest
-    env:
-      COLUMNS: 200
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/docker-mirror
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - name: Build Docker image
-        run: docker build -t tagbot:test .
-      - name: Install dependencies
-        run: |
-          docker run --name tagbot-deps --mount type=bind,source=$(pwd),target=/repo tagbot:test sh -c '
-            pip install poetry && cd /repo && poetry install --all-extras'
-          docker commit tagbot-deps tagbot:ready
-          docker rm tagbot-deps
-      - name: Run pytest
-        run: docker run --rm --mount type=bind,source=$(pwd),target=/repo tagbot:ready sh -c 'cd /repo && poetry run make pytest'
-      - name: Run black
-        run: docker run --rm --mount type=bind,source=$(pwd),target=/repo tagbot:ready sh -c 'cd /repo && poetry run make black'
-      - name: Run flake8
-        run: docker run --rm --mount type=bind,source=$(pwd),target=/repo tagbot:ready sh -c 'cd /repo && poetry run make flake8'
-      - name: Run mypy
-        run: docker run --rm --mount type=bind,source=$(pwd),target=/repo tagbot:ready sh -c 'cd /repo && poetry run make mypy'
-  conformance-python:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
-          python-version: 3.12
-      - run: pip install poetry
-      - run: poetry install --all-extras
-      - run: poetry run pip install pytest-xdist
-      - run: poetry run make conformance
-        env:
-          PYTEST_ADDOPTS: --numprocesses 4
+          context: .
+          load: true
+          target: test
+          tags: tagbot:test
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Run conformance tests
+        run: ./bin/test-docker.sh --no-build

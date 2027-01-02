@@ -1,0 +1,58 @@
+{
+  "exit": 1,
+  "log": [
+    "<trace>"
+  ],
+  "reads": 0,
+  "reports": [],
+  "repos": {},
+  "tokens": {},
+  "writes": [
+    {
+      "body": {
+        "image": "img",
+        "repo": "Owner/Foo.jl",
+        "run": "https://github.com/Owner/Foo.jl/actions/runs/123",
+        "stacktrace": "Traceback:\n  in foo\nError: é"
+      },
+      "method": "POST",
+      "path": "/2015-03-31/functions/Reports/invocations",
+      "status": 403
+    },
+    {
+      "body": {
+        "body": "{\"error\": \"Internal server error\", \"request_id\": \"request-1\"}",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "statusCode": 500
+      },
+      "method": "POST",
+      "path": "/2018-06-01/runtime/invocation/request-1/response",
+      "status": 202
+    },
+    {
+      "body": {
+        "image": "img",
+        "repo": "Owner/Foo.jl",
+        "run": "https://github.com/Owner/Foo.jl/actions/runs/123",
+        "stacktrace": "Traceback:\n  in foo\nError: é"
+      },
+      "method": "POST",
+      "path": "/2015-03-31/functions/Reports/invocations",
+      "status": 403
+    },
+    {
+      "body": {
+        "body": "<!DOCTYPE HTML>\n\n<html>\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Error | TagBot</title>\n  </head>\n\n  <body>\n    <p>Sorry, there has been an internal server error. You may want to report it <a href=\"https://github.com/JuliaRegistries/TagBot/issues\">on GitHub</a>, with the error ID <kbd>request-0</kbd>. Please be sure to check for any existing issues!</p>\n  </body>\n</html>\n",
+        "headers": {
+          "Content-Type": "text/html; charset=utf-8"
+        },
+        "statusCode": 500
+      },
+      "method": "POST",
+      "path": "/2018-06-01/runtime/invocation/request-0/response",
+      "status": 202
+    }
+  ]
+}

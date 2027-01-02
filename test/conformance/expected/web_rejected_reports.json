@@ -1,0 +1,108 @@
+{
+  "exit": 1,
+  "log": [
+    "Report: {",
+    "  \"image\": \"img\",",
+    "  \"repo\": \"Owner/Foo.jl\",",
+    "  \"run\": \"https://github.com/Owner/Foo.jl/actions/runs/123\",",
+    "  \"stacktrace\": \"Traceback:\\n  in foo\\nError: \\u00e9\"",
+    "}",
+    "Rejecting unverifiable report for Owner/Foo.jl",
+    "Report: {",
+    "  \"image\": \"img\",",
+    "  \"repo\": \"Owner/Foo.jl\",",
+    "  \"run\": \"\",",
+    "  \"stacktrace\": \"Traceback:\\n  in foo\\nError: \\u00e9\"",
+    "}",
+    "Rejecting unverifiable report for Owner/Foo.jl",
+    "Report: {",
+    "  \"image\": \"img\",",
+    "  \"repo\": \"Owner/Foo.jl\",",
+    "  \"run\": \"https://example.com\",",
+    "  \"stacktrace\": \"Traceback:\\n  in foo\\nError: \\u00e9\"",
+    "}",
+    "Rejecting unverifiable report for Owner/Foo.jl",
+    "Report: {",
+    "  \"image\": \"img\",",
+    "  \"repo\": \"Owner/Bar.jl\",",
+    "  \"run\": \"https://github.com/Owner/Foo.jl/actions/runs/123\",",
+    "  \"stacktrace\": \"Traceback:\\n  in foo\\nError: \\u00e9\"",
+    "}",
+    "Rejecting unverifiable report for Owner/Bar.jl",
+    "Report: {",
+    "  \"image\": \"img\",",
+    "  \"repo\": \"Owner/Foo.jl\",",
+    "  \"run\": \"https://github.com/Owner/Foo.jl/actions/runs/404\",",
+    "  \"stacktrace\": \"Traceback:\\n  in foo\\nError: \\u00e9\"",
+    "}",
+    "Could not verify the workflow run: 404 {\"message\": \"Not Found\"}",
+    "Rejecting unverifiable report for Owner/Foo.jl",
+    "Report: {",
+    "  \"image\": \"img\",",
+    "  \"repo\": \"Owner/Other.jl\",",
+    "  \"run\": \"https://github.com/Owner/Other.jl/actions/runs/1\",",
+    "  \"stacktrace\": \"Traceback:\\n  in foo\\nError: \\u00e9\"",
+    "}",
+    "Rejecting unverifiable report for Owner/Other.jl"
+  ],
+  "reads": 3,
+  "reports": [],
+  "repos": {
+    "Owner/Reports": {}
+  },
+  "tokens": {
+    "Owner/Foo.jl": [
+      "reports-token"
+    ],
+    "Owner/Other.jl": [
+      "reports-token"
+    ]
+  },
+  "writes": [
+    {
+      "body": {
+        "Name": "/tagbot/github-token",
+        "WithDecryption": true
+      },
+      "method": "POST",
+      "path": "/",
+      "status": 200
+    },
+    {
+      "body": {},
+      "method": "POST",
+      "path": "/2018-06-01/runtime/invocation/request-5/response",
+      "status": 202
+    },
+    {
+      "body": {},
+      "method": "POST",
+      "path": "/2018-06-01/runtime/invocation/request-4/response",
+      "status": 202
+    },
+    {
+      "body": {},
+      "method": "POST",
+      "path": "/2018-06-01/runtime/invocation/request-3/response",
+      "status": 202
+    },
+    {
+      "body": {},
+      "method": "POST",
+      "path": "/2018-06-01/runtime/invocation/request-2/response",
+      "status": 202
+    },
+    {
+      "body": {},
+      "method": "POST",
+      "path": "/2018-06-01/runtime/invocation/request-1/response",
+      "status": 202
+    },
+    {
+      "body": {},
+      "method": "POST",
+      "path": "/2018-06-01/runtime/invocation/request-0/response",
+      "status": 202
+    }
+  ]
+}
