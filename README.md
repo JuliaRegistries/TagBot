@@ -579,6 +579,11 @@ When this happens, TagBot will automatically open an issue on your repository wi
 - **Manual**: `git tag -a v1.2.3 <sha> -m v1.2.3 && git push origin v1.2.3 && gh release create v1.2.3`
 - **PAT**: Use a [fine-grained PAT](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) with `contents: write` + `workflows: write` as the `token`
 
+### Tags without a release
+
+If TagBot pushed a tag but could not create its release, for example because of missing permissions, it tries again in later runs, for up to 30 days.
+If you delete such a release but keep its tag, TagBot creates it again during that time.
+
 ### Missing old tags
 
 TagBot now checks all releases every time, so old releases should be automatically created when TagBot is set up or triggered on a repository.

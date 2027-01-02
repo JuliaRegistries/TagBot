@@ -49,6 +49,13 @@ function setup(w::World; versions::Int=2, tagged::Int=1, private::Bool=false)
     return repo, registry, shas
 end
 
+"Make a tag like an earlier run of TagBot that could not create the release."
+function unreleased_tag(repo::Repo, name::String, sha::String; message::String="Notes")
+    git(repo, "tag", "-a", "-m", message, name, sha;
+        date="$(round(Int, time())) +0000", email=DEFAULTS["email"])
+    push(repo)
+end
+
 function tag(repo::Repo, name::String, sha::String; release::Bool=true)
     date = git(repo, "log", "-1", "--format=%cI", sha)
     git(repo, "tag", "-a", "-m", name, name, sha; date)
@@ -404,6 +411,19 @@ scenario("release_forbidden_existing_issue") do w
     push!(repo.issues, item(7, nothing, "TagBot: Manual intervention needed for releases"))
     fail!(w, "POST", r"/releases$", 403, NOT_ACCESSIBLE)
     run_action(w, "changelog" => "x")
+end
+
+scenario("release_refused_before") do w
+    repo, _, shas = setup(w; versions=3)
+    unreleased_tag(repo, "v0.2.0", shas[2])
+    run_action(w, "changelog" => "x")
+end
+
+# A tag that was made with `release: false` must not get a release later.
+scenario("tag_only_before") do w
+    repo, _, shas = setup(w)
+    unreleased_tag(repo, "v0.2.0", shas[2]; message="v0.2.0")
+    run_action(w)
 end
 
 scenario("release_bad_credentials") do w

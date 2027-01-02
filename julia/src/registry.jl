@@ -301,7 +301,45 @@ function commit_of_version(r::Repo, version::String, tree::String)
     return isempty(sha) ? commit_of_tree(r, tree) : sha
 end
 
-"Find registered versions without a tag, as version and commit in ascending order."
+const RELEASE_RETRY_PERIOD = Day(30)
+
+"""
+Whether a tag was recently made by TagBot, to get a release. Tags that were made without
+one have their own name as the message.
+"""
+function expects_release(tag::String, email::String, data::Obj)
+    date = parse_date(text(data, "tagger", "date"))
+    (date === nothing || date < now(UTC) - RELEASE_RETRY_PERIOD) && return false
+    text(data, "tagger", "email") == email || return false
+    # GitHub includes the signature.
+    message = first(eachsplit(text(data, "message"), "-----BEGIN PGP SIGNATURE-----"))
+    return strip(message) != tag
+end
+
+"""
+Find the commits of versions whose tag was pushed by an earlier run that could not create
+the release. This starts at the highest version and stops at the first tag that is not a
+recent one of TagBot, so most runs only make one request.
+"""
+function unreleased_versions(r::Repo, versions::Vector{String})
+    found = Dict{String,String}()
+    (r.config.release && !r.config.draft) || return found
+    for v in Iterators.reverse(versions)
+        tag = version_tag(r, v)
+        haskey(tags(r), tag) || continue
+        tag in r.annotated || break
+        data = get_json(r.remote.host, api_path(r.remote, "/git/tags/" * tags(r)[tag]))
+        (data isa Obj && expects_release(tag, r.config.email, data)) || break
+        release = api_path(r.remote, "/releases/tags/" * url_encode(tag))
+        # Only the list has draft releases.
+        (find_json(r.remote.host, release) !== nothing || release_exists(r, tag)) && continue
+        log_info("Tag $tag has no release, trying again to create it")
+        found[v] = text(data, "object", "sha")
+    end
+    return found
+end
+
+"Find registered versions to release, as version and commit in ascending order."
 function new_versions(r::Repo)
     start = time()
     registered = Tuple{SemVer,String}[]
@@ -314,11 +352,15 @@ function new_versions(r::Repo)
     trees = Tuple{String,String}[(v, version_tree(r, v)) for (_, v) in registered]
     log_info("Found $(length(registered)) total versions in registry")
     METRICS.versions_checked += length(registered)
+    unreleased = unreleased_versions(r, String[v for (v, _) in trees])
     found = Tuple{String,String}[]
     for (v, tree) in trees
         version = "v" * v
         tag = version_tag(r, version)
-        haskey(tags(r), tag) && continue
+        if haskey(tags(r), tag)
+            haskey(unreleased, v) && push!(found, (version, unreleased[v]))
+            continue
+        end
         sha = commit_of_version(r, version, tree)
         if isempty(sha)
             log_debug("Skipping $version: no matching tree or registry PR found")

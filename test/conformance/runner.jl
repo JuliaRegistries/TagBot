@@ -146,6 +146,9 @@ function comparable_report(report::Dic)
     return merge(report, Dic("body" => body))
 end
 
+"Replace the time of a tag that the test made with the current time."
+hide_recent(tagger) = replace(tagger, r"\d{10}" => t -> parse(Int, t) > time() - 86400 ? "NOW" : t)
+
 "Describe the branches and tags of a remote repository."
 function refs(r::Repo)
     out = Dic()
@@ -160,7 +163,7 @@ function refs(r::Repo)
         tagger = match(r"^tagger (.*)$"m, header)
         out[ref] = Dic(
             "commit" => commit,
-            "tagger" => tagger === nothing ? nothing : tagger[1],
+            "tagger" => tagger === nothing ? nothing : hide_recent(tagger[1]),
             "message" => message,
             "signed" => !isempty(signature) && !isempty(signature[1]),
         )
