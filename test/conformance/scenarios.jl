@@ -413,6 +413,13 @@ scenario("release_forbidden_existing_issue") do w
     run_action(w, "changelog" => "x")
 end
 
+scenario("release_forbidden_issues_unavailable") do w
+    setup(w)
+    fail!(w, "POST", r"/releases$", 403, NOT_ACCESSIBLE)
+    fail!(w, "GET", r"^/repos/Owner/Foo.jl/issues$", 503, Dic("message" => "Unavailable"))
+    run_action(w, "changelog" => "x")
+end
+
 scenario("release_refused_before") do w
     repo, _, shas = setup(w; versions=3)
     unreleased_tag(repo, "v0.2.0", shas[2])
